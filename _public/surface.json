@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "termin-anfrage",
+      "component": "TerminAnfrage",
+      "title": "Werkstatttermin anfragen",
+      "endpoints": [
+        {
+          "entity": "kunden",
+          "op": "create",
+          "fields": ["vorname", "nachname", "telefon", "email"]
+        },
+        {
+          "entity": "fahrzeuge",
+          "op": "create",
+          "fields": ["kennzeichen", "marke", "modell", "baujahr", "kraftstoffart", "kunde"]
+        },
+        {
+          "entity": "auftraege",
+          "op": "create",
+          "fields": ["auftragsnummer", "eingangsdatum", "arbeitsbeschreibung", "fertigstellungsdatum", "kunde", "fahrzeug"],
+          "preset_fields": { "status": "offen" }
+        }
+      ]
+    }
+  ]
+}

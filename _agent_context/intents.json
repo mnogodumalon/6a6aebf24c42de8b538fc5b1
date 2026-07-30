@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/neuer-auftrag",
+      "label": "Neuer Auftrag",
+      "description": "Kunden, Fahrzeug und Auftrag in einem Ablauf anlegen",
+      "file": "src/pages/intents/NeuerAuftragPage.tsx",
+      "summary": "/**\n * Neuer Auftrag — 4-Schritt-Wizard für Kfz-Werkstatt.\n * Steps: 1) Kunde wählen oder anlegen → 2) Fahrzeug wählen oder anlegen →\n *        3) Auftrag erfassen (inkl. Mitarbeiter-Auswahl) → 4) Bestätigung.\n * Reads: kunden, fahrzeuge, mitarbeiter (via useDashboardData).\n * Writes: kunden (createKundenEntry), fahrzeuge (createFahrzeugeEntry),\n *         auftraege (createAuftraegeEntry).\n * Composes: IntentWizardShell, EntitySelectStep.\n */",
+      "components": [
+        "Button",
+        "Card",
+        "CardContent",
+        "CardHeader",
+        "CardTitle",
+        "EntitySelectStep",
+        "Input",
+        "IntentWizardShell",
+        "Label",
+        "Select",
+        "SelectContent",
+        "SelectItem",
+        "SelectTrigger",
+        "SelectValue",
+        "Textarea"
+      ],
+      "writes": [
+        "createAuftraegeEntry",
+        "createFahrzeugeEntry",
+        "createKundenEntry"
+      ]
+    },
+    {
+      "path": "/intents/auftrag-abschliessen",
+      "label": "Auftrag abschließen",
+      "description": "Auftrag finalisieren und Rechnung erstellen",
+      "file": "src/pages/intents/AuftragAbschliessenPage.tsx",
+      "summary": "/**\n * Auftrag abschließen — 4-Schritt-Wizard für die Kfz-Werkstatt.\n * Steps: 1) Auftrag auswählen → 2) Auftrag finalisieren → 3) Rechnung erstellen → 4) Bestätigung.\n * Reads: auftraege, kunden, fahrzeuge. Writes: auftraege (updateAuftraegeEntry), rechnungen (createRechnungenEntry).\n * Composes: IntentWizardShell, EntitySelectStep, StatusBadge.\n */",
+      "components": [
+        "Button",
+        "Card",
+        "CardContent",
+        "CardHeader",
+        "CardTitle",
+        "EntitySelectStep",
+        "Input",
+        "IntentWizardShell",
+        "Label",
+        "Select",
+        "SelectContent",
+        "SelectItem",
+        "SelectTrigger",
+        "SelectValue",
+        "StatusBadge",
+        "Textarea"
+      ],
+      "writes": [
+        "createRechnungenEntry",
+        "updateAuftraegeEntry"
+      ]
+    }
+  ],
+  "unregistered_pages": []
+}
