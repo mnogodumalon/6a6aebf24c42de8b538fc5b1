@@ -1,0 +1,10 @@
+- Kunden (kunden): nachname[string/text], telefon[string/tel], email[string/email], strasse[string/text], hausnummer[string/text], postleitzahl[string/text], ort[string/text], notizen[string/textarea], vorname[string/text]
+- Fahrzeuge (fahrzeuge): kennzeichen[string/text], marke[string/text], modell[string/text], baujahr[number], fahrgestellnummer[string/text], kilometerstand[number], kraftstoffart[lookup/select], kunde[applookup/select]
+  → kunde links to app_id 6a6aebc6e79326c051d9e3e8
+- Mitarbeiter (mitarbeiter): vorname[string/text], nachname[string/text], position[lookup/select], telefon[string/tel], email[string/email], notizen[string/textarea]
+- Aufträge (auftraege): auftragsnummer[string/text], eingangsdatum[date/date], fertigstellungsdatum[date/date], status[lookup/select], arbeitsbeschreibung[string/textarea], ersatzteile[string/textarea], arbeitszeit_stunden[number], kunde[applookup/select], fahrzeug[applookup/select], mitarbeiter[multipleapplookup/select], interne_notizen[string/textarea]
+  → kunde links to app_id 6a6aebc6e79326c051d9e3e8
+  → fahrzeug links to app_id 6a6aebca3a976c95f329f828
+  → mitarbeiter links to app_id 6a6aebcb9497a0de6c8bfed6
+- Rechnungen (rechnungen): rechnungsnummer[string/text], rechnungsdatum[date/date], betrag_netto[number], betrag_brutto[number], zahlungsstatus[lookup/select], zahlungsart[lookup/select], faelligkeitsdatum[date/date], auftrag[applookup/select], notizen[string/textarea]
+  → auftrag links to app_id 6a6aebcbba79eefe11803896
