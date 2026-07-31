@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "vorname": "z. B. Max",
+    "nachname": "z. B. Mustermann",
+    "email": "z. B. max@example.com",
+    "telefon": "z. B. 030 12345678",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besondere Anforderungen, Zahlungsbedingungen, Rabatte..."
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB 1234",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er Limousine",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WBXYZ1234567",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Diesel, Benzin",
+    "kunde": "Kunde auswählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "position": "z. B. Kfz-Mechatroniker/in",
+    "telefon": "z. B. 030 98765432",
+    "email": "z. B. anna@werkstatt.de",
+    "notizen": "Qualifikationen, Zertifikate, Besonderheiten..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-0042",
+    "eingangsdatum": "Wann kam der Auftrag herein?",
+    "fertigstellungsdatum": "Geplantes Fertigstellungsdatum",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was ist zu reparieren? Umfang der Arbeiten...",
+    "ersatzteile": "Benötigte Teile und Materialien...",
+    "arbeitszeit_stunden": "z. B. 8,5",
+    "kunde": "Kunde wählen",
+    "fahrzeug": "Fahrzeug wählen",
+    "mitarbeiter": "Zuständige Mitarbeiter auswählen",
+    "interne_notizen": "Anmerkungen für das Team, Probleme, Besonderheiten..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-0042",
+    "rechnungsdatum": "Ausstellungsdatum",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist",
+    "auftrag": "Auftrag wählen",
+    "notizen": "Zahlungsbedingungen, Besonderheiten, Mahnung..."
+  }
+}
