@@ -20,6 +20,8 @@ import AuftraegeDetailPage from '@/pages/AuftraegeDetailPage';
 import RechnungenPage from '@/pages/RechnungenPage';
 import RechnungenDetailPage from '@/pages/RechnungenDetailPage';
 // <custom:imports>
+const NeuerAuftragPage = lazy(() => import('@/pages/intents/NeuerAuftragPage'));
+const AuftragAbschliessePage = lazy(() => import('@/pages/intents/AuftragAbschliessePage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -49,6 +51,8 @@ export default function App() {
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 {/* <custom:routes> */}
+                <Route path="intents/neuer-auftrag" element={<Suspense fallback={null}><NeuerAuftragPage /></Suspense>} />
+                <Route path="intents/auftrag-abschliessen" element={<Suspense fallback={null}><AuftragAbschliessePage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>
