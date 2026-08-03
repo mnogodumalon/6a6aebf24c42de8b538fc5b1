@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Kundenstammdaten — Name, Adresse, Kontaktdaten. Keine Number-Felder, keine Preise, keine berechenbaren Relationen."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeugstammdaten mit zwei Erfassungszahlen (Baujahr, Kilometerstand). Keine Preise, keine applookup-Ziele mit Numeric-Feldern."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Mitarbeiterstammdaten — Vorname, Nachname, Position, Kontaktdaten. Keine berechenbaren Felder; Stundensätze nicht im Schema hinterlegt."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Werkstatt-Auftragsverwaltung mit Arbeitszeit (Stunden), Status-Workflow. Keine Preisberechnung: applookup-Ziele (Fahrzeuge, Mitarbeiter) haben keine Preis-Felder; Stundensatz fehlt im Schema."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "zahlungsstatus", "faelligkeitsdatum"],
+      "computed_keys": ["betrag_brutto"],
+      "reason": "Rechnungsfinanzen mit Netto/Brutto-Feldern (Signale: ‚netto' + ‚brutto' im Key). Brutto = Netto × 1,19 Standard-MwSt berechnet. Auftrag-applookup hat keine Preis-Basis."
+    }
+  }
+}

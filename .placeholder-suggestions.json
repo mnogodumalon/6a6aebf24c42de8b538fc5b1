@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "z. B. max@example.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 12345",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Zahlungsbedingungen, Kontaktdaten...",
+    "vorname": "z. B. Max"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-123",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WVWZZZ3CZ...",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Diesel, Benzin",
+    "kunde": "Fahrzeughalter wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Max",
+    "nachname": "z. B. Müller",
+    "email": "z. B. max.mueller@...",
+    "position": "Wähle eine Position",
+    "telefon": "z. B. 030 123456",
+    "notizen": "Qualifikationen, Spezialisierungen, Verfügbarkeit..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-0001",
+    "eingangsdatum": "Wann ist der Auftrag eingegangen?",
+    "fertigstellungsdatum": "Gewünschtes Fertigungsdatum",
+    "status": "Status wählen",
+    "arbeitsbeschreibung": "Was soll repariert/gewartet werden? Mängel, Besonderheiten...",
+    "ersatzteile": "Benötigte Teile, Material, Lieferanten...",
+    "arbeitszeit_stunden": "z. B. 4,5",
+    "kunde": "Fahrzeughalter wählen",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Mechanikers/innen auswählen",
+    "interne_notizen": "Werkstatt-interne Notizen, Probleme, Lösungsweg..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-0001",
+    "rechnungsdatum": "Datum der Rechnungsstellung",
+    "betrag_netto": "z. B. 450,00",
+    "betrag_brutto": "z. B. 535,50",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Wann ist Zahlungsfristen?",
+    "auftrag": "Zu welchem Auftrag?",
+    "notizen": "Zahlungsbedingungen, Besonderheiten..."
+  }
+}
