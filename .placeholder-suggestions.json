@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Hans",
+    "email": "z. B. hans@example.com",
+    "telefon": "z. B. +49 123 456789",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Kontaktzeiten, Sonderwünsche..."
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. BER-AB-123",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er",
+    "baujahr": "z. B. 2021",
+    "fahrgestellnummer": "z. B. WBADT12345AB123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Kundenname wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Petra",
+    "nachname": "z. B. Schmidt",
+    "position": "z. B. Mechatroniker/in",
+    "telefon": "z. B. +49 123 456789",
+    "email": "z. B. petra@werkstatt.de",
+    "notizen": "Qualifikationen, Verfügbarkeit..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-0042",
+    "eingangsdatum": "Wann kam das Fahrzeug an?",
+    "status": "z. B. Offen, In Bearbeitung",
+    "fertigstellungsdatum": "Geplante Fertigstellung wählen",
+    "arbeitsbeschreibung": "Was wird am Fahrzeug gemacht? Fehlerbeschreibung, Wartung...",
+    "ersatzteile": "Benötigte Teile, Materialien, Hersteller...",
+    "arbeitszeit_stunden": "z. B. 5",
+    "kunde": "Kunde wählen",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Aus Mechanikern wählen",
+    "interne_notizen": "Interne Anmerkungen, Schwierigkeiten..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-0042",
+    "rechnungsdatum": "Wann wurde die Rechnung erstellt?",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist wählen",
+    "auftrag": "Zugehöriger Auftrag",
+    "notizen": "Zahlungsbedingungen, Kontonummer..."
+  }
+}
