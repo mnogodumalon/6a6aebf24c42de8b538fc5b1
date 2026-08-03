@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Kundenschafts-Stammdaten (Name, Email, Adresse). Keine Number-Felder, keine berechenbaren Größen, keine Geschäftslogik."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["kraftstoffart"],
+      "computed_keys": [],
+      "reason": "Fahrzeugverwaltung mit Metadaten (Baujahr, Kilometerstand). Keine Preise, keine Berechnungen. Kraftstoffart hat einen Default (Benzin)."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": ["position"],
+      "computed_keys": [],
+      "reason": "Personenstammdaten (Name, Email, Position). Keine Preise, keine berechenbaren Felder. Position hat einen Default (Sonstige)."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "fertigstellungsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Werkstatt-Aufträge mit Datumsfestlegung (Eingang, geplante Fertigstellung) und Status-Workflow. Keine Preisfelder, keine applookup-Preis-Targets (Fahrzeuge haben nur Fahrzeug-Metadaten, keine Kosten). Arbeitszeit ist ein Mengenfeld ohne Stundensatz im Schema — daher keine Arbeitskosten-Berechnung möglich."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "zahlungsstatus"],
+      "computed_keys": ["_mwst_betrag", "betrag_brutto"],
+      "reason": "Klassische Rechnungs-Entity mit expliziter Netto-Brutto-Trennung (betrag_netto + betrag_brutto Felder). Schreibt zwei computed-Einträge: _mwst_betrag (virtuell, 19% Standardsatz) und betrag_brutto (Netto × 1.19). User sieht den MWST-Betrag in der Berechnungsübersicht und betrag_brutto wird als Vorschlag berechnet (überschreibbar)."
+    }
+  }
+}
