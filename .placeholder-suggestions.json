@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "beispiel@email.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Kontakthinweise, Rabattverträge...",
+    "vorname": "z. B. Max"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WVWZZZ3C56E123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Welcher Kunde?"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "email": "vorname@werkstatt.de",
+    "position": "z. B. Kfz-Mechatroniker/in",
+    "telefon": "z. B. 030-1234567",
+    "notizen": "Qualifikationen, Spezialgebiete, Verfügbarkeit..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AUF-2026-0001",
+    "eingangsdatum": "Wann ist der Auftrag eingegangen?",
+    "fertigstellungsdatum": "Geplantes Fertigdatum?",
+    "arbeitsbeschreibung": "Was ist zu reparieren/warten? Fehler, Mängel, Arbeitsschritte...",
+    "ersatzteile": "Welche Teile werden benötigt? Mit ungefähren Mengen...",
+    "arbeitszeit_stunden": "z. B. 2,5",
+    "kunde": "Welcher Kunde bringt das Fahrzeug?",
+    "fahrzeug": "Welches Fahrzeug wird bearbeitet?",
+    "mitarbeiter": "Wer arbeitet daran?",
+    "status": "z. B. Offen, In Bearbeitung",
+    "interne_notizen": "Werkstatt-interne Notizen, Tipps, offene Fragen..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-0001",
+    "rechnungsdatum": "Rechnungsdatum angeben",
+    "betrag_netto": "z. B. 150,00",
+    "betrag_brutto": "Wird automatisch berechnet",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist angeben",
+    "auftrag": "Zu welchem Auftrag gehört diese Rechnung?",
+    "notizen": "Zahlungskonditionen, Besonderheiten, Rabatte..."
+  }
+}
