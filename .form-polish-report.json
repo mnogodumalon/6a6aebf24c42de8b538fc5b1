@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Adresse, Kontakt). Keine Zahlenfelder und keine Applookups mit Price-Zielen. Keine berechnungsfähigen Konstellationen."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["kraftstoffart"],
+      "computed_keys": [],
+      "reason": "Fahrzeugdaten mit Baujahr und Kilometerstand. Applookup zu Kunden ziellos für Preise. Keine Kostenberechnung möglich."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": ["position"],
+      "computed_keys": [],
+      "reason": "Personalstammdaten. Keine Zahlenfelder außer Kontaktinfos. Position auf häufigste Rolle (Kfz-Mechatroniker/in) vorbelegt."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Koordinierungseinheit für Werkstattreparaturen. Arbeitszeit ist reine Daten (keine Stundensatz-Applookup auf Mitarbeiter). Mitarbeiter hat keine numeric_fields. Keine Kostenrechnung ohne zusätzliche Struktur."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "zahlungsstatus", "faelligkeitsdatum"],
+      "computed_keys": [],
+      "reason": "Netto und Brutto sind explizite Backend-Felder. User trägt Brutto manuell ein oder bekommt es von außen. Computed wäre redundant (Netto könnte separat geändert werden). Mwst-Differential als virtueller Hinweis optional, hier nicht gesetzt (redundant zu manueller Eingabe)."
+    }
+  }
+}

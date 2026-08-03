@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "name@beispiel.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Kundenwünsche, Allergien, Hinweise...",
+    "vorname": "z. B. Max"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-123",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er",
+    "baujahr": "z. B. 2022",
+    "fahrgestellnummer": "z. B. WVWZZZ3CZ...",
+    "kilometerstand": "z. B. 12500",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Welcher Kunde besitzt das Auto?"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "email": "anna.schmidt@werkstatt.de",
+    "position": "z. B. Mechatroniker/in",
+    "telefon": "z. B. 030 123456",
+    "notizen": "Qualifikationen, Erfahrung, besondere Kenntnisse..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "eingangsdatum": "Wann kam der Auftrag an?",
+    "fertigstellungsdatum": "Geplante Fertigstellung?",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was muss gemacht werden? Fehler, Reparatur, Wartung...",
+    "ersatzteile": "Welche Teile werden benötigt? Bestellnummern, Mengen...",
+    "arbeitszeit_stunden": "z. B. 4,5",
+    "kunde": "Welcher Kunde hat den Auftrag?",
+    "fahrzeug": "Welches Fahrzeug wird repariert?",
+    "mitarbeiter": "Welche Mitarbeiter arbeiten daran?",
+    "interne_notizen": "Werkstatt-interne Anmerkungen, Probleme, Pausen..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-001",
+    "rechnungsdatum": "Wann wurde die Rechnung ausgestellt?",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Wann muss bezahlt sein?",
+    "auftrag": "Welcher Auftrag wird abgerechnet?",
+    "notizen": "Zusätzliche Informationen zur Rechnung..."
+  }
+}
