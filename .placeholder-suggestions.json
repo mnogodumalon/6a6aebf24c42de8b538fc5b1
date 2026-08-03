@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Schmidt",
+    "vorname": "z. B. Max",
+    "email": "z. B. max@example.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Kontaktvorlieben, Rabattvereinbarungen..."
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. BER-AB-123",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2022",
+    "fahrgestellnummer": "z. B. WVWZZZ3CZ9E123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Kunde auswählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "position": "z. B. Serviceberater/in",
+    "telefon": "z. B. 030-1234567",
+    "email": "z. B. anna.mueller@werkstatt.de",
+    "notizen": "Qualifikationen, Besonderheiten..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "eingangsdatum": "Wann kam der Auftrag ein?",
+    "fertigstellungsdatum": "Geplante Fertigstellung",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was ist zu reparieren? Fehlersymptome, Diagnose...",
+    "ersatzteile": "Benötigte Teile, Material, Zubehör...",
+    "arbeitszeit_stunden": "z. B. 8",
+    "kunde": "Kunde auswählen",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Zuständige Mitarbeiter wählen",
+    "interne_notizen": "Technische Details, Zwischenschritte, Hindernisse..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-001",
+    "rechnungsdatum": "Ausstellungsdatum",
+    "betrag_netto": "z. B. 234,50",
+    "betrag_brutto": "Wird automatisch berechnet",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist",
+    "auftrag": "Auftrag zuordnen",
+    "notizen": "Besonderheiten, Zahlungsvereinbarungen..."
+  }
+}

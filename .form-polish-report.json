@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Adresse, Email, Notizen) — keine numerischen Felder, keine Datumspaare, keine applookup-Preis-Targets. Nichts berechenbar."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeug-Stammdaten mit Numerik (Baujahr, Kilometerstand) und Kraftstoffart-Lookup — keine Preisfelder, keine Datumspaare, kein Preis-Target im applookup auf Kunden. Kein computed sinnvoll."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": ["position"],
+      "computed_keys": [],
+      "reason": "Mitarbeiter-Stammdaten mit Position-Lookup vorbelegbar (sonstige) — keine numerischen Felder, keine Datumspaare, keine Preislogik. Nichts zu berechnen."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "fertigstellungsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Auftrags-Verwaltung mit Datumspaaren (Eingang/Fertigstellung) und Arbeitszeit — KEIN Preis-Target im applookup auf Fahrzeuge (nur Baujahr/km), KEIN Stundensatz im System. Arbeitskosten nicht berechenbar. Dauer zwischen den Daten ist geplante Spanne, nicht sinnvoll für computed."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "zahlungsstatus"],
+      "computed_keys": ["_mwst_betrag", "betrag_brutto"],
+      "reason": "Rechnungs-Form mit explizitem betrag_netto + betrag_brutto — klassische Brutto-Steuer-Rechnung. MwSt-Betrag virtual als Berechnungen-Hinweis; betrag_brutto = netto × 1.19. Zahlungsfrist und Status vorbelegbar."
+    }
+  }
+}
