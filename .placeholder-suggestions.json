@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Hans",
+    "email": "z. B. hans@example.com",
+    "telefon": "z. B. +49 123 456789",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 12345",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Kontaktzeiten, Anmerkungen..."
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-123",
+    "marke": "z. B. Audi",
+    "modell": "z. B. A4",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WAUZZZ8K7JA123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Kunde wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Maria",
+    "nachname": "z. B. Schmidt",
+    "position": "z. B. Kfz-Mechatroniker/in",
+    "telefon": "z. B. +49 123 456789",
+    "email": "z. B. maria@werkstatt.de",
+    "notizen": "Qualifikationen, Arbeitszeiten, Besonderheiten..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-0001",
+    "eingangsdatum": "Wann eingegangen?",
+    "fertigstellungsdatum": "Geplante Fertigstellung?",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was ist zu reparieren / zu überprüfen?",
+    "ersatzteile": "Teile, Material, Zubehör...",
+    "arbeitszeit_stunden": "z. B. 2,5",
+    "kunde": "Welcher Kunde?",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Zuständige Mitarbeiter wählen",
+    "interne_notizen": "Notizen für das Team..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RG-2026-0001",
+    "rechnungsdatum": "Wann ausgestellt?",
+    "betrag_netto": "z. B. 150,00",
+    "betrag_brutto": "z. B. 178,50",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist?",
+    "auftrag": "Zu welchem Auftrag?",
+    "notizen": "Zahlungshinweise, Belegnummern..."
+  }
+}
