@@ -1,0 +1,26 @@
+import type { FormEnhancements } from './types';
+
+export const formEnhancements: FormEnhancements = {
+  fieldOrder: [
+    'auftragsnummer',
+    'status',
+    'eingangsdatum',
+    'fertigstellungsdatum',
+    'kunde',
+    'fahrzeug',
+    'mitarbeiter',
+    'arbeitszeit_stunden',
+    'arbeitsbeschreibung',
+    'ersatzteile',
+    'interne_notizen',
+  ],
+  defaults: {
+    'eingangsdatum': { kind: 'today' },
+    'fertigstellungsdatum': { kind: 'todayOffset', days: 7 },
+    'status': { kind: 'lookup', key: 'offen', label: 'Offen' },
+  },
+  computed: {},
+};
+
+export const computedDeps: Record<string, string[]> = {};
+export const computedApplookupRefs: Record<string, { lookupKey: string }[]> = {};
