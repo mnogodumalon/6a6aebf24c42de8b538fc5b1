@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 9,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Kontakt, Adresse, Notizen). Keine Preisfelder, keine Datumspaare, keine applookup-Ziele mit numerischen Feldern — daher nichts berechenbar. FieldOrder optimiert: identifizierende Felder zuerst, dann Kontakt, dann Adresse, dann Notizen."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeugstamm (Kennzeichen, Marke, Modell, Baujahr, FIN, Kilometerstand) mit applookup auf Kunden. Keine Preisfelder und applookup-Ziel hat keine numerischen Zielfelder — daher keine Berechnung möglich. FieldOrder: Identifikation, technische Daten, Kraftstoffart, Kunde."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Personalstamm (Vorname, Nachname, Position, E-Mail, Telefon, Notizen). Keine Preisfelder, keine Datumspaare, Position ist statisches Lookup — nichts berechenbar. FieldOrder: Name als Pair, Position, Kontakt, Notizen."
+    },
+    "Aufträge": {
+      "placeholders_set": 10,
+      "defaults_keys": [
+        "eingangsdatum",
+        "fertigstellungsdatum",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Werkstatt-Auftrag mit Auftragsnummer, Status, Datumsbereich (Eingangsdatum/Fertigstellungsdatum), Arbeitsbeschreibung, Materialien, Arbeitszeit_Stunden und Applookups (Kunde, Fahrzeug, Mitarbeiter). Das applookup auf Fahrzeuge hat numerische Zielfelder (Baujahr, Kilometerstand), die sind aber Fahrzeug-Stammdaten, NICHT Preis-relevant — daher keine computed-Formel. Defaults: Eingangsdatum=heute, Fertigstellungsdatum=heute+7 Tage (typische Werkstatt-Bearbeitungsfrist), Status=offen."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": [
+        "rechnungsdatum",
+        "faelligkeitsdatum",
+        "zahlungsstatus"
+      ],
+      "computed_keys": [
+        "_mwst_betrag",
+        "_rechnung_gesamtbetrag"
+      ],
+      "reason": "RechnungsEntity mit expliziten Netto- und Brutto-Feldern — Erkennungssignal für MwSt-Berechnung. Computed-Formeln berechnen MwSt-Betrag (Netto × 0.19) und Gesamtbetrag (Netto + MwSt) als virtuelle Zeilen in der Berechnungs-Übersicht. Defaults: Rechnungsdatum=heute, Fälligkeitsdatum=heute+14 Tage (Standard-Zahlungsfrist), Zahlungsstatus=offen. Beachte: betrag_brutto ist Backend-Feld und kann manuell überschrieben werden; die Formel zeigt den Vorschlag."
+    }
+  }
+}
