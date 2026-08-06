@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "z. B. max@example.com",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Spezielle Wünsche, Allergien, Besonderheiten…",
+    "vorname": "z. B. Max",
+    "telefon": "z. B. 030 123456"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-MW-1234",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er Series",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WBXYZ1234567890",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "Wähle Kraftstoffart",
+    "kunde": "Fahrzeughalter wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "email": "z. B. anna.schmidt@werkstatt.de",
+    "notizen": "Qualifikationen, Erfahrung…",
+    "position": "Wähle Position",
+    "telefon": "z. B. 030 654321"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "eingangsdatum": "Wann kam Fahrzeug rein?",
+    "fertigstellungsdatum": "Geplante Fertigstellung",
+    "arbeitsbeschreibung": "Defekte beschreiben, Reparaturen auflisten…",
+    "ersatzteile": "Material, Ersatzteile, Zubehör…",
+    "arbeitszeit_stunden": "z. B. 2,5",
+    "kunde": "Kunde wählen",
+    "fahrzeug": "Fahrzeug wählen",
+    "mitarbeiter": "Verantwortliche Mitarbeiter wählen",
+    "interne_notizen": "Werkstatt-Notizen, Besonderheiten…",
+    "status": "z. B. Offen"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-001",
+    "rechnungsdatum": "Rechnungssteller gültig",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "Wähle Zahlungsstatus",
+    "zahlungsart": "Wähle Zahlungsart",
+    "faelligkeitsdatum": "Bezahlung bis",
+    "auftrag": "Zugehöriger Auftrag",
+    "notizen": "Zahlungsbedingungen, Besonderheiten…"
+  }
+}

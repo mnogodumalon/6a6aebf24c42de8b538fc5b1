@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 10,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Kontakt, Adresse, Notizen). Keine number-Felder, keine applookups mit Preis-Targets, keine Datums-Paare. Keine berechenbare Logik möglich."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["kraftstoffart"],
+      "computed_keys": [],
+      "reason": "Stammdaten-Entity mit Fahrzeug-Charakteristiken (Kennzeichen, Marke, Modell, Baujahr, Kilometer). Baujahr und Kilometerstand sind reine Eingabewerte ohne Beziehungen. Applookup auf Kunden hat keine Preis-Targets. Keine Berechnung möglich."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": ["position"],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Position, Kontakt, Notizen). Keine number-Felder, keine applookups mit numerischen Targets. Kein berechenbares Pattern."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "fertigstellungsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Zentrale Domänen-Entity mit Arbeitsbeschreibung, Ersatzteile, Zeiterfassung. Applookups auf Kunden und Fahrzeuge liefern keine Preis-/Satz-Targets. Arbeitszeit ist isoliert (kein Stundensatz im Mitarbeiter-Target vorhanden). Keine Berechnung nötig."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "zahlungsstatus"],
+      "computed_keys": ["_mwst_betrag"],
+      "reason": "Rechnungs-Entity mit expliziter Netto-Brutto-Trennung (zwei Backend-Felder betrag_netto + betrag_brutto). Virtuelle MwSt-Berechnung als _mwst_betrag = Brutto - Netto (Diferenz-Anzeige für Transparenz)."
+    }
+  }
+}
