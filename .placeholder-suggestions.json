@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Klaus",
+    "email": "z. B. klaus@example.com",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42a",
+    "postleitzahl": "z. B. 12345",
+    "ort": "z. B. Berlin",
+    "notizen": "Besonderheiten, Zahlungskonditionen, Kontakthinweise..."
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB 1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf GTI",
+    "baujahr": "z. B. 2022",
+    "fahrgestellnummer": "z. B. WVWZZZ3CZ9E123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Kunde auswählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Maria",
+    "nachname": "z. B. Schmidt",
+    "position": "z. B. Kfz-Mechatroniker/in",
+    "telefon": "z. B. +49 30 123456",
+    "email": "z. B. maria.schmidt@werkstatt.de",
+    "notizen": "Qualifikationen, Besonderheiten, Einsatzbereiche..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AUF-2026-001",
+    "eingangsdatum": "Wann kam der Auftrag rein?",
+    "fertigstellungsdatum": "Bis wann soll es fertig sein?",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was ist zu reparieren/warten? Fehler, Symptome...",
+    "ersatzteile": "Welche Teile/Material werden benötigt?",
+    "arbeitszeit_stunden": "z. B. 4.5",
+    "kunde": "Welcher Kunde?",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Wer arbeitet daran?",
+    "interne_notizen": "Besonderheiten, Probleme, Hinweise für Werkstatt..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-042",
+    "rechnungsdatum": "Wann wurde die Rechnung erstellt?",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Bis wann muss bezahlt sein?",
+    "auftrag": "Zu welchem Auftrag?",
+    "notizen": "Besonderheiten, Zahlungsinformationen..."
+  }
+}
