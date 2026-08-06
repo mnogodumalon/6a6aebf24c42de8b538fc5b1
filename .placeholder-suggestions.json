@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "z. B. max@example.com",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "postleitzahl": "z. B. 12345",
+    "ort": "z. B. Berlin",
+    "notizen": "Besondere Ansprüche, Vorlieben, Allergien...",
+    "vorname": "z. B. Max",
+    "telefon": "z. B. +49 30 123456"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WVW123456ABC789123",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "Wähle Kraftstoffart",
+    "kunde": "Fahrzeugbesitzer wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "email": "z. B. anna@werkstatt.de",
+    "notizen": "Besonderheiten, Qualifikationen...",
+    "position": "z. B. Mechatroniker/in",
+    "telefon": "z. B. +49 30 987654"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. A-2026-001",
+    "eingangsdatum": "Wann kam der Auftrag?",
+    "fertigstellungsdatum": "Geplante Fertigstellung wählen",
+    "arbeitsbeschreibung": "Was ist zu reparieren? Mängel, Fehler, Kundenwunsch...",
+    "ersatzteile": "Benötigte Ersatzteile und Materialien...",
+    "arbeitszeit_stunden": "z. B. 8",
+    "kunde": "Kunde des Auftrags wählen",
+    "fahrzeug": "Welches Fahrzeug reparieren?",
+    "mitarbeiter": "Bearbeiter/innen zuordnen",
+    "interne_notizen": "Notizen, Besonderheiten, Reminders...",
+    "status": "Status wählen"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-001",
+    "rechnungsdatum": "Rechnungsdatum wählen",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "Status wählen",
+    "zahlungsart": "Zahlungsart wählen",
+    "faelligkeitsdatum": "Fälligkeitsdatum wählen",
+    "auftrag": "Zu welchem Auftrag?",
+    "notizen": "Zahlungshinweise, Besonderheiten..."
+  }
+}
