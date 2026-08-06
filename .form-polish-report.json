@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, E-Mail, Adresse, Notizen) — keine Nummern-Felder, keine Datums-Berechnungen, keine Applookup-Preis-Ziele. Nichts berechenbar."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeugstammdaten mit Identifizierung, Baujahr/Kilometerstand (Nummern ohne Preiskomponente). Applookup nur auf Kunde mit kein Preis-Target. Keine Berechnung sinnvoll."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Personalstammdaten (Name, E-Mail, Position, Telefon, Notizen). Keine Nummern-Felder außer impliziter Stundensatz im Backend. Keine Applookup-Felder. Nichts berechenbar ohne zusätzliche Backend-Deklarationen."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "fertigstellungsdatum", "status"],
+      "computed_keys": ["arbeitskosten"],
+      "reason": "Arbeitsauftrag mit Arbeitszeit (Stunden) und applookup(Mitarbeiter). Arbeitskosten = Stunden × applookup(Mitarbeiter, stundensatz) — Heuristik: großzügig für typische Werkstatt-Stundensätze. fieldOrder: Auftragsnummer, Datums-Paar, Status, Kunde+Fahrzeug, Textareas, Arbeitszeit, Mitarbeiter, Notizen."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "zahlungsstatus"],
+      "computed_keys": ["betrag_brutto", "_mwst_betrag"],
+      "reason": "Rechnungsdaten mit expliziter Netto-Brutto-Trennung. Betrag brutto = netto × 1,19 (19% MwSt). _mwst_betrag virtuell für Aggregat-Anzeige. fieldOrder: Rechnungsnummer, Datums-Paar, Netto, Brutto, Zahlungsstatus+Zahlungsart, Auftrag, Notizen."
+    }
+  }
+}
