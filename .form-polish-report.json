@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten-Entity (Kontakt- und Adressinformationen). Keine Datumsfelder, keine Berechnungen, keine Preisfelder. Nur fieldOrder-Optimierung (Name, Adresse als Block, Notizen am Ende)."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeug-Stammdaten mit applookup auf Kunden, aber kein Preis-Feld im Target und keine Berechnungslogik. Baujahr und Kilometerstand sind reine Erfassungswerte. Nur fieldOrder-Optimierung."
+    },
+    "Mitarbeiter": {
+      "placeholders_set": 6,
+      "defaults_keys": ["position"],
+      "computed_keys": [],
+      "reason": "Personal-Stammdaten-Entity ohne Datumsfelder oder Preisinformationen. Position erhält Default 'Sonstige' als Fallback. Keine Berechnungen notwendig."
+    },
+    "Aufträge": {
+      "placeholders_set": 11,
+      "defaults_keys": ["eingangsdatum", "fertigstellungsdatum", "status"],
+      "computed_keys": [],
+      "reason": "Zentrale Auftrags-Entity mit zwei Datumsfeldern und arbeitszeit_stunden. Das applookup auf Fahrzeuge hat keine Preis-Zielfelder; kein Stundensatz auf Mitarbeiter erkennbar. Daher keine gesamtkosten-Berechnung sinnvoll (Arbeitszeit ist reine Erfassungsgröße). Defaults: heute, +7 Tage, Status=offen."
+    },
+    "Rechnungen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rechnungsdatum", "zahlungsstatus", "faelligkeitsdatum"],
+      "computed_keys": [],
+      "reason": "Rechnungs-Entity mit betrag_netto und betrag_brutto, aber KEINE Netto-Brutto-Berechnungslogik. Das applookup auf Aufträge hat nur arbeitszeit_stunden (kein Stundensatz im Target). Die brutto_betrag-Logik ist Geschäftsentscheidung je Rechnung (verschiedene MwSt-Sätze, Rabatte, Kostenübernahmen möglich) — kein automatisches '+19%'. Defaults: heute, Zahlungsstatus=offen, Fälligkeit=+14 Tage."
+    }
+  }
+}

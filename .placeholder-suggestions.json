@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "z. B. mueller@example.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42 a",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Besondere Wünsche, Einschränkungen, bevorzugte Kontaktzeiten...",
+    "vorname": "z. B. Hans"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. BE-AB 123",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2020",
+    "fahrgestellnummer": "z. B. WVWZZZ3CZ9E123456",
+    "kilometerstand": "z. B. 45000",
+    "kraftstoffart": "z. B. Benzin, Diesel",
+    "kunde": "Kunden wählen"
+  },
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Maria",
+    "nachname": "z. B. Schmidt",
+    "email": "z. B. maria.schmidt@werkstatt.de",
+    "position": "z. B. Kfz-Mechatroniker/in",
+    "telefon": "z. B. +49 30 1234567",
+    "notizen": "Qualifikationen, Spezialisierungen, Notizen..."
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AUF-2026-001",
+    "eingangsdatum": "Wann kam der Auftrag ein?",
+    "fertigstellungsdatum": "Geplantes Fertigstellungsdatum",
+    "arbeitsbeschreibung": "Gewünschte Reparaturen, Inspektion, Service-Leistungen...",
+    "ersatzteile": "Benötigte Teile, Material, Zubehör...",
+    "arbeitszeit_stunden": "z. B. 8",
+    "status": "z. B. Offen, In Bearbeitung",
+    "kunde": "Welcher Kunde?",
+    "fahrzeug": "Welches Fahrzeug?",
+    "mitarbeiter": "Zuständige Mitarbeiter/in(nen) wählen",
+    "interne_notizen": "Werkstatt-interne Anmerkungen, Probleme, Besonderheiten..."
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. REC-2026-001",
+    "rechnungsdatum": "Rechnungsdatum",
+    "betrag_netto": "z. B. 500,00",
+    "betrag_brutto": "z. B. 595,00",
+    "zahlungsstatus": "z. B. Offen, Bezahlt",
+    "zahlungsart": "z. B. Überweisung, Bar",
+    "faelligkeitsdatum": "Zahlungsfrist",
+    "auftrag": "Welcher Auftrag?",
+    "notizen": "Zahlungs-Bedingungen, Anmerkungen..."
+  }
+}
