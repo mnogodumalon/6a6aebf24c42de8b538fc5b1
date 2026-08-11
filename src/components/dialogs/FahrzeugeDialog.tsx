@@ -28,6 +28,7 @@ import type { ComputedContext } from '@/config/form-enhancements/types';
 import { applyFieldOrder, flattenFieldOrder, applyDefaults, evalComputed, numberInputProps, clampNumberValue, classifyComputed, extractApplookupRefs, mergeApplookupRefs, resolveApplookupRef } from '@/config/form-enhancements/types';
 import { formEnhancements, computedDeps, computedApplookupRefs } from '@/config/form-enhancements/Fahrzeuge';
 import { AttachmentsSection } from '@/components/AttachmentsSection';
+import { t, appLabel, fieldLabel, lookupLabel, localeTag, CURRENCY } from '@/i18n';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Select, SelectContent, SelectItem,
@@ -232,7 +233,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
       await onSubmit(clean as Fahrzeuge['fields']);
       onClose();
     } catch (err) {
-      setSubmitError(err instanceof Error && err.message ? err.message : 'Speichern fehlgeschlagen.');
+      setSubmitError(err instanceof Error && err.message ? err.message : t('submit_error'));
     } finally {
       setSaving(false);
     }
@@ -304,7 +305,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
       setScanSuccess(true);
       setTimeout(() => setScanSuccess(false), 3000);
     } catch (err) {
-      console.error('Scan fehlgeschlagen:', err);
+      console.error(`${t('scan_error')}:`, err);
       alert(err instanceof Error ? err.message : String(err));
     } finally {
       setScanning(false);
@@ -339,63 +340,65 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
     }
   }, []);
 
-  const DIALOG_INTENT = defaultValues ? 'Fahrzeuge bearbeiten' : 'Fahrzeuge hinzufügen';
+  const DIALOG_INTENT = defaultValues
+    ? t('edit_entity', { entity: appLabel('fahrzeuge') })
+    : t('new_entity', { entity: appLabel('fahrzeuge') });
 
   const fieldBlocks: Record<string, React.ReactNode> = {
     'kennzeichen': (
       <div key="kennzeichen" className="space-y-1.5">
-        <Label htmlFor="kennzeichen">Kennzeichen <span className="text-destructive" aria-hidden="true">*</span></Label>
+        <Label htmlFor="kennzeichen">{fieldLabel('fahrzeuge', 'kennzeichen')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="kennzeichen"
-          placeholder="z. B. BE-AB 123"
+          placeholder=""
           value={fields.kennzeichen ?? ''}
           onChange={e => setFields(f => ({ ...f, kennzeichen: e.target.value }))}
           required
         />
         {showErrors && !fields.kennzeichen && (
-          <p className="text-xs text-destructive mt-1">Pflichtfeld</p>
+          <p className="text-xs text-destructive mt-1">{t('required_hint')}</p>
         )}
       </div>
     ),
     'marke': (
       <div key="marke" className="space-y-1.5">
-        <Label htmlFor="marke">Marke <span className="text-destructive" aria-hidden="true">*</span></Label>
+        <Label htmlFor="marke">{fieldLabel('fahrzeuge', 'marke')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="marke"
-          placeholder="z. B. Volkswagen"
+          placeholder=""
           value={fields.marke ?? ''}
           onChange={e => setFields(f => ({ ...f, marke: e.target.value }))}
           required
         />
         {showErrors && !fields.marke && (
-          <p className="text-xs text-destructive mt-1">Pflichtfeld</p>
+          <p className="text-xs text-destructive mt-1">{t('required_hint')}</p>
         )}
       </div>
     ),
     'modell': (
       <div key="modell" className="space-y-1.5">
-        <Label htmlFor="modell">Modell <span className="text-destructive" aria-hidden="true">*</span></Label>
+        <Label htmlFor="modell">{fieldLabel('fahrzeuge', 'modell')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="modell"
-          placeholder="z. B. Golf"
+          placeholder=""
           value={fields.modell ?? ''}
           onChange={e => setFields(f => ({ ...f, modell: e.target.value }))}
           required
         />
         {showErrors && !fields.modell && (
-          <p className="text-xs text-destructive mt-1">Pflichtfeld</p>
+          <p className="text-xs text-destructive mt-1">{t('required_hint')}</p>
         )}
       </div>
     ),
     'baujahr': (
       <div key="baujahr" className="space-y-1.5">
-        <Label htmlFor="baujahr">Baujahr</Label>
+        <Label htmlFor="baujahr">{fieldLabel('fahrzeuge', 'baujahr')}</Label>
         <Input
           id="baujahr"
           type="number"
           step="any"
           {...numberInputProps(formEnhancements, 'baujahr')}
-          placeholder="z. B. 2020"
+          placeholder=""
           value={fields.baujahr !== undefined ? fields.baujahr : (computedValues['baujahr'] ?? '')}
           onChange={e => setFields(f => ({ ...f, baujahr: clampNumberValue(formEnhancements, 'baujahr', e.target.value) }))}
         />
@@ -403,10 +406,10 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
     ),
     'fahrgestellnummer': (
       <div key="fahrgestellnummer" className="space-y-1.5">
-        <Label htmlFor="fahrgestellnummer">Fahrgestellnummer (FIN)</Label>
+        <Label htmlFor="fahrgestellnummer">{fieldLabel('fahrzeuge', 'fahrgestellnummer')}</Label>
         <Input
           id="fahrgestellnummer"
-          placeholder="z. B. WVWZZZ3CZ9E123456"
+          placeholder=""
           value={fields.fahrgestellnummer ?? ''}
           onChange={e => setFields(f => ({ ...f, fahrgestellnummer: e.target.value }))}
         />
@@ -414,13 +417,13 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
     ),
     'kilometerstand': (
       <div key="kilometerstand" className="space-y-1.5">
-        <Label htmlFor="kilometerstand">Kilometerstand (km)</Label>
+        <Label htmlFor="kilometerstand">{fieldLabel('fahrzeuge', 'kilometerstand')}</Label>
         <Input
           id="kilometerstand"
           type="number"
           step="any"
           {...numberInputProps(formEnhancements, 'kilometerstand')}
-          placeholder="z. B. 45000"
+          placeholder=""
           value={fields.kilometerstand !== undefined ? fields.kilometerstand : (computedValues['kilometerstand'] ?? '')}
           onChange={e => setFields(f => ({ ...f, kilometerstand: clampNumberValue(formEnhancements, 'kilometerstand', e.target.value) }))}
         />
@@ -428,44 +431,42 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
     ),
     'kraftstoffart': (
       <div key="kraftstoffart" className="space-y-1.5">
-        <Label htmlFor="kraftstoffart">Kraftstoffart</Label>
+        <Label htmlFor="kraftstoffart">{fieldLabel('fahrzeuge', 'kraftstoffart')}</Label>
         <Select
           value={lookupKey(fields.kraftstoffart) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, kraftstoffart: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="kraftstoffart" className="max-sm:h-11"><SelectValue placeholder="z. B. Benzin, Diesel" /></SelectTrigger>
+          <SelectTrigger id="kraftstoffart" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
-            <SelectItem value="benzin">Benzin</SelectItem>
-            <SelectItem value="diesel">Diesel</SelectItem>
-            <SelectItem value="elektro">Elektro</SelectItem>
-            <SelectItem value="hybrid">Hybrid</SelectItem>
-            <SelectItem value="erdgas_cng">Erdgas (CNG)</SelectItem>
-            <SelectItem value="wasserstoff">Wasserstoff</SelectItem>
-            <SelectItem value="sonstige">Sonstige</SelectItem>
+            <SelectItem value="benzin">{lookupLabel('fahrzeuge', 'kraftstoffart', 'benzin') ?? 'Benzin'}</SelectItem>
+            <SelectItem value="diesel">{lookupLabel('fahrzeuge', 'kraftstoffart', 'diesel') ?? 'Diesel'}</SelectItem>
+            <SelectItem value="elektro">{lookupLabel('fahrzeuge', 'kraftstoffart', 'elektro') ?? 'Elektro'}</SelectItem>
+            <SelectItem value="hybrid">{lookupLabel('fahrzeuge', 'kraftstoffart', 'hybrid') ?? 'Hybrid'}</SelectItem>
+            <SelectItem value="erdgas_cng">{lookupLabel('fahrzeuge', 'kraftstoffart', 'erdgas_cng') ?? 'Erdgas (CNG)'}</SelectItem>
+            <SelectItem value="wasserstoff">{lookupLabel('fahrzeuge', 'kraftstoffart', 'wasserstoff') ?? 'Wasserstoff'}</SelectItem>
+            <SelectItem value="sonstige">{lookupLabel('fahrzeuge', 'kraftstoffart', 'sonstige') ?? 'Sonstige'}</SelectItem>
           </SelectContent>
         </Select>
       </div>
     ),
     'kunde': (
       <div key="kunde" className="space-y-1.5">
-        <Label htmlFor="kunde">Kunde <span className="text-destructive" aria-hidden="true">*</span></Label>
+        <Label htmlFor="kunde">{fieldLabel('fahrzeuge', 'kunde')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="kunde"
-          placeholder="Kunden wählen"
+          placeholder=""
           items={kundenListAll.map(r => ({
             id: r.record_id,
             label: String(r.fields.nachname ?? r.record_id),
           }))}
           value={extractRecordId(fields.kunde)}
           onChange={id => setFields(f => ({ ...f, kunde: id ? createRecordUrl(APP_IDS.KUNDEN, id) : undefined }))}
-          searchPlaceholder="Suchen…"
-          emptyText="Kein Treffer"
           onCreateNew={(q) => openCreateKunden("kunde", q)}
-          createLabel="Neu in Kunden"
+          createLabel={t('create_in', { entity: appLabel('kunden') })}
         />
         {showErrors && !fields.kunde && (
-          <p className="text-xs text-destructive mt-1">Pflichtfeld</p>
+          <p className="text-xs text-destructive mt-1">{t('required_hint')}</p>
         )}
       </div>
     ),
@@ -538,9 +539,9 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
     // Backend-Feld mit €-Label ODER virtueller Computed-Key, dessen Name nach Geld aussieht.
     const looksLikeCurrency = CURRENCY_KEYS.has(k) || /(?:kosten|preis|betrag|gesamt|netto|brutto|summe|mwst|rabatt|anzahlung|umsatz|saldo)/i.test(k);
     if (looksLikeCurrency) {
-      return n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return n.toLocaleString(localeTag(), { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    return n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+    return n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
   }
 
   return (
@@ -562,14 +563,14 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
               }`}
             >
               <IconSparkles className={`h-3.5 w-3.5 ${aiOpen ? '' : 'text-primary'}`} />
-              <span className="hidden sm:inline">KI-Ausfüllen</span>
+              <span className="hidden sm:inline">{t('smart_fill')}</span>
               <IconChevronDown className={`h-3 w-3 transition-transform ${aiOpen ? 'rotate-180' : ''}`} />
             </button>
           )}
         </DialogHeader>
         {enablePhotoScan && aiOpen && (
           <div id="ai-fill-panel" className="border-b bg-muted/20 px-6 py-4 space-y-3">
-            <p className="text-xs text-muted-foreground">Versteht Fotos, Dokumente und Text und füllt alles für dich aus</p>
+            <p className="text-xs text-muted-foreground">{t('scan_header_sub')}</p>
             <div className="flex items-start gap-2 pl-0.5">
               <Checkbox
                 id="ai-use-personal-info"
@@ -579,21 +580,21 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
               />
               <span className="text-xs text-muted-foreground leading-snug">
                 <Label htmlFor="ai-use-personal-info" className="text-xs font-normal text-muted-foreground cursor-pointer inline">
-                  KI-Assistent darf zusätzlich Informationen zu meiner Person verwenden
+                  {t('useinfo_label')}
                 </Label>
                 {' '}
                 <button type="button" onClick={handleShowProfileInfo} className="text-xs text-primary hover:underline whitespace-nowrap">
-                  {profileLoading ? 'Lade...' : '(mehr Infos)'}
+                  {profileLoading ? t('useinfo_loading') : `(${t('useinfo_more')})`}
                 </button>
               </span>
             </div>
             {showProfileInfo && (
               <div className="rounded-md border bg-muted/50 p-2 text-xs max-h-40 overflow-y-auto">
-                <p className="font-medium mb-1">Folgende Infos über dich können von der KI genutzt werden:</p>
+                <p className="font-medium mb-1">{t('profile_preamble')}</p>
                 {profileData ? Object.values(profileData).map((v, i) => (
                   <span key={i}>{i > 0 && ", "}{typeof v === "object" ? JSON.stringify(v) : String(v)}</span>
                 )) : (
-                  <span className="text-muted-foreground">Profil konnte nicht geladen werden</span>
+                  <span className="text-muted-foreground">{t('useinfo_error')}</span>
                 )}
               </div>
             )}
@@ -624,8 +625,8 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                     <IconLoader2 className="h-7 w-7 text-primary animate-spin" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium">KI analysiert...</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Felder werden automatisch ausgefüllt</p>
+                    <p className="text-sm font-medium">{t('scan_analyzing')}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t('scan_analyzing_sub')}</p>
                   </div>
                 </div>
               ) : scanSuccess ? (
@@ -634,8 +635,8 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                     <IconCircleCheck className="h-7 w-7 text-green-600 dark:text-green-400" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700 dark:text-green-400">Felder ausgefüllt!</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Prüfe die Werte und passe sie ggf. an</p>
+                    <p className="text-sm font-medium text-green-700 dark:text-green-400">{t('scan_success')}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>
               ) : (
@@ -644,7 +645,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                     <IconPhotoPlus className="h-7 w-7 text-primary/70" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium">Foto oder Dokument hierher ziehen oder auswählen</p>
+                    <p className="text-sm font-medium">{t('scan_upload')}</p>
                   </div>
                 </div>
               )}
@@ -668,11 +669,11 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
             <div className="grid grid-cols-3 gap-2">
               <Button type="button" variant="outline" size="sm" className="h-10 text-xs" disabled={scanning}
                 onClick={e => { e.stopPropagation(); cameraInputRef.current?.click(); }}>
-                <IconCamera className="h-3.5 w-3.5 mr-1" />Kamera
+                <IconCamera className="h-3.5 w-3.5 mr-1" />{t('scan_camera_btn')}
               </Button>
               <Button type="button" variant="outline" size="sm" className="h-10 text-xs" disabled={scanning}
                 onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}>
-                <IconUpload className="h-3.5 w-3.5 mr-1" />Foto wählen
+                <IconUpload className="h-3.5 w-3.5 mr-1" />{t('scan_file_btn')}
               </Button>
               <Button type="button" variant="outline" size="sm" className="h-10 text-xs" disabled={scanning}
                 onClick={e => {
@@ -683,13 +684,13 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                     setTimeout(() => { if (fileInputRef.current) fileInputRef.current.accept = 'image/*,application/pdf'; }, 100);
                   }
                 }}>
-                <IconFileText className="h-3.5 w-3.5 mr-1" />Dokument
+                <IconFileText className="h-3.5 w-3.5 mr-1" />{t('scan_doc_btn')}
               </Button>
             </div>
 
             <div className="relative">
               <Textarea
-                placeholder="Text eingeben oder einfügen, z.B. Notizen, E-Mails, Beschreibungen..."
+                placeholder={t('scan_text_placeholder')}
                 value={aiText}
                 onChange={e => {
                   setAiText(e.target.value);
@@ -717,7 +718,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                     if (text) setAiText(prev => prev ? prev + '\n' + text : text);
                   } catch {}
                 }}
-                title="Paste"
+                title={t('paste')}
               >
                 <IconClipboard className="h-4 w-4" />
               </button>
@@ -731,7 +732,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
                 disabled={scanning}
                 onClick={() => handleAiExtract()}
               >
-                <IconSparkles className="h-3.5 w-3.5 mr-1.5" />Analysieren
+                <IconSparkles className="h-3.5 w-3.5 mr-1.5" />{t('scan_text_analyze')}
               </Button>
             )}
           </div>
@@ -826,7 +827,7 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
             {showErrors && missingRequired.length > 0 && (
               <p className="text-xs text-destructive flex items-center gap-1.5" role="alert">
                 <IconAlertCircle className="h-3.5 w-3.5 shrink-0" />
-                Bitte fülle die markierten Pflichtfelder aus.
+                {t('missing_required')}
               </p>
             )}
             {recordId && (
@@ -842,13 +843,13 @@ export function FahrzeugeDialog({ open, onClose, onSubmit, defaultValues, record
             </div>
           )}
           <DialogFooter className="sticky bottom-0 border-t bg-background/95 backdrop-blur px-6 py-3 gap-2 max-sm:flex-row">
-            <Button type="button" variant="outline" onClick={onClose} className="max-sm:h-12 max-sm:flex-1 max-sm:text-base">Abbrechen</Button>
+            <Button type="button" variant="outline" onClick={onClose} className="max-sm:h-12 max-sm:flex-1 max-sm:text-base">{t('cancel')}</Button>
             <Button
               type="submit"
               className="max-sm:h-12 max-sm:flex-1 max-sm:text-base"
               disabled={saving || !isDirty || (showErrors && missingRequired.length > 0)}
             >
-              {saving ? 'Speichern...' : defaultValues ? 'Speichern' : 'Erstellen'}
+              {saving ? t('saving') : defaultValues ? t('save') : t('create')}
             </Button>
           </DialogFooter>
         </form>

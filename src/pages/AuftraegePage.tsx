@@ -15,12 +15,12 @@ import { AuftraegeDialog } from '@/components/dialogs/AuftraegeDialog';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { PageShell } from '@/components/PageShell';
 import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
+import { t, appLabel, fieldLabel, lookupLabel, dateFnsLocale, dateFormat } from '@/i18n';
 import { format, parseISO } from 'date-fns';
-import { de } from 'date-fns/locale';
 
 function formatDate(d?: string) {
   if (!d) return '—';
-  try { return format(parseISO(d), 'dd.MM.yyyy', { locale: de }); } catch { return d; }
+  try { return format(parseISO(d), dateFormat(), { locale: dateFnsLocale() }); } catch { return d; }
 }
 
 export default function AuftraegePage() {
@@ -137,18 +137,18 @@ export default function AuftraegePage() {
 
   return (
     <PageShell
-      title="Aufträge"
-      subtitle={`${records.length} Aufträge im System`}
+      title={appLabel('auftraege')}
+      subtitle={`${records.length} ${t('in_system', { entity: appLabel('auftraege') })}`}
       action={
         <Button onClick={() => setDialogOpen(true)} className="shrink-0 rounded-full shadow-sm">
-          <IconPlus className="h-4 w-4 mr-2" /> Hinzufügen
+          <IconPlus className="h-4 w-4 mr-2" /> {t('add')}
         </Button>
       }
     >
       <div className="relative w-full max-w-sm">
         <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Aufträge suchen..."
+          placeholder={t('search_entity', { entity: appLabel('auftraege') })}
           value={search}
           onChange={e => setSearch(e.target.value)}
           className="pl-9"
@@ -160,71 +160,71 @@ export default function AuftraegePage() {
             <TableRow className="border-b border-input">
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('auftragsnummer')}>
                 <span className="inline-flex items-center gap-1">
-                  Auftragsnummer
+                  {fieldLabel('auftraege', 'auftragsnummer')}
                   {sortKey === 'auftragsnummer' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('eingangsdatum')}>
                 <span className="inline-flex items-center gap-1">
-                  Eingangsdatum
+                  {fieldLabel('auftraege', 'eingangsdatum')}
                   {sortKey === 'eingangsdatum' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('fertigstellungsdatum')}>
                 <span className="inline-flex items-center gap-1">
-                  Geplantes Fertigstellungsdatum
+                  {fieldLabel('auftraege', 'fertigstellungsdatum')}
                   {sortKey === 'fertigstellungsdatum' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('status')}>
                 <span className="inline-flex items-center gap-1">
-                  Status
+                  {fieldLabel('auftraege', 'status')}
                   {sortKey === 'status' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('arbeitsbeschreibung')}>
                 <span className="inline-flex items-center gap-1">
-                  Arbeitsbeschreibung
+                  {fieldLabel('auftraege', 'arbeitsbeschreibung')}
                   {sortKey === 'arbeitsbeschreibung' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('ersatzteile')}>
                 <span className="inline-flex items-center gap-1">
-                  Ersatzteile / Material
+                  {fieldLabel('auftraege', 'ersatzteile')}
                   {sortKey === 'ersatzteile' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('arbeitszeit_stunden')}>
                 <span className="inline-flex items-center gap-1">
-                  Arbeitszeit (Stunden)
+                  {fieldLabel('auftraege', 'arbeitszeit_stunden')}
                   {sortKey === 'arbeitszeit_stunden' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('kunde')}>
                 <span className="inline-flex items-center gap-1">
-                  Kunde
+                  {fieldLabel('auftraege', 'kunde')}
                   {sortKey === 'kunde' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('fahrzeug')}>
                 <span className="inline-flex items-center gap-1">
-                  Fahrzeug
+                  {fieldLabel('auftraege', 'fahrzeug')}
                   {sortKey === 'fahrzeug' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('mitarbeiter')}>
                 <span className="inline-flex items-center gap-1">
-                  Zuständige Mitarbeiter
+                  {fieldLabel('auftraege', 'mitarbeiter')}
                   {sortKey === 'mitarbeiter' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('interne_notizen')}>
                 <span className="inline-flex items-center gap-1">
-                  Interne Notizen
+                  {fieldLabel('auftraege', 'interne_notizen')}
                   {sortKey === 'interne_notizen' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
-              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">Aktionen</TableHead>
+              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">{t('actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -233,7 +233,7 @@ export default function AuftraegePage() {
                 <TableCell className="font-medium">{record.fields.auftragsnummer ?? '—'}</TableCell>
                 <TableCell className="text-muted-foreground">{formatDate(record.fields.eingangsdatum)}</TableCell>
                 <TableCell className="text-muted-foreground">{formatDate(record.fields.fertigstellungsdatum)}</TableCell>
-                <TableCell><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{record.fields.status?.label ?? '—'}</span></TableCell>
+                <TableCell><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{lookupLabel('auftraege', 'status', record.fields.status?.key) ?? record.fields.status?.label ?? '—'}</span></TableCell>
                 <TableCell className="max-w-xs"><span className="truncate block">{record.fields.arbeitsbeschreibung ?? '—'}</span></TableCell>
                 <TableCell className="max-w-xs"><span className="truncate block">{record.fields.ersatzteile ?? '—'}</span></TableCell>
                 <TableCell>{record.fields.arbeitszeit_stunden ?? '—'}</TableCell>
@@ -256,7 +256,7 @@ export default function AuftraegePage() {
             {filtered.length === 0 && (
               <TableRow>
                 <TableCell colSpan={12} className="text-center py-16 text-muted-foreground">
-                  {search ? 'Keine Ergebnisse gefunden.' : 'Noch keine Aufträge. Jetzt hinzufügen!'}
+                  {search ? t('no_results') : t('no_data_yet', { entity: appLabel('auftraege') })}
                 </TableCell>
               </TableRow>
             )}
@@ -281,8 +281,8 @@ export default function AuftraegePage() {
         open={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleDelete}
-        title="Aufträge löschen"
-        description="Soll dieser Eintrag wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden."
+        title={t('delete_entity', { entity: appLabel('auftraege') })}
+        description={t('confirm_delete_desc')}
       />
 
     </PageShell>

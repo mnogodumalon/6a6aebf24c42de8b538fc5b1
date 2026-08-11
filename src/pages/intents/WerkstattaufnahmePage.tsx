@@ -28,15 +28,130 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { undoToast } from '@/lib/polish';
 
-const KRAFT_OPTIONS = LOOKUP_OPTIONS['fahrzeuge']?.['kraftstoffart'] ?? [];
+import { makeT } from '@/i18n';
 
-const WIZARD_STEPS = [
-  { label: 'Kunde' },
-  { label: 'Fahrzeug' },
-  { label: 'Auftrag' },
-  { label: 'Prüfen' },
-  { label: 'Fertig' },
-];
+const tt = makeT({
+  de: {
+    kunde: 'Kunde',
+    fahrzeug: 'Fahrzeug',
+    auftrag: 'Auftrag',
+    pruefen: 'Prüfen',
+    fertig: 'Fertig',
+    werkstattaufnahme: 'Werkstattaufnahme',
+    kunde_fahrzeug_und_auftrag_in_ei: 'Kunde, Fahrzeug und Auftrag in einem Schritt anlegen',
+    nimm_ein_fahrzeug_in_die_werksta: 'Nimm ein Fahrzeug in die Werkstatt auf: Wähle den Kunden, das Fahrzeug und erfasse die Arbeitsbeschreibung.',
+    offene_auftraege: 'Offene Aufträge',
+    kunde_suchen: 'Kunde suchen …',
+    kein_kunde_gefunden: 'Kein Kunde gefunden.',
+    kein_kunde_ausgewaehlt: 'Kein Kunde ausgewählt.',
+    zurueck_zu_schritt_1: 'Zurück zu Schritt 1',
+    bj: 'Bj. {p0}',
+    kilometerstand: 'Kilometerstand',
+    fahrzeug_suchen: 'Fahrzeug suchen …',
+    kein_fahrzeug_fuer_gefunden: 'Kein Fahrzeug für {p0} gefunden.',
+    neues_fahrzeug_anlegen: 'Neues Fahrzeug anlegen',
+    neues_fahrzeug_fuer: 'Neues Fahrzeug für',
+    kennzeichen: 'Kennzeichen *',
+    marke: 'Marke *',
+    modell: 'Modell *',
+    baujahr: 'Baujahr',
+    kraftstoffart: 'Kraftstoffart',
+    kraftstoffart_waehlen: 'Kraftstoffart wählen …',
+    wird_angelegt: 'Wird angelegt …',
+    fahrzeug_anlegen: 'Fahrzeug anlegen',
+    abbrechen: 'Abbrechen',
+    kein_fahrzeug_ausgewaehlt: 'Kein Fahrzeug ausgewählt.',
+    zurueck: 'Zurück',
+    eingang: '· Eingang',
+    status_offen: '· Status „Offen"',
+    fuer: 'Für',
+    arbeitsbeschreibung: 'Arbeitsbeschreibung *',
+    was_soll_an_gemacht_werden: 'Was soll an {p0} gemacht werden?',
+    fertigstellungsdatum: 'Fertigstellungsdatum',
+    ersatzteile_materialien: 'Ersatzteile / Materialien',
+    z_b_bremsbelaege_oelfilter: 'z. B. Bremsbeläge, Ölfilter …',
+    geschaetzte_arbeitszeit_stunden: 'Geschätzte Arbeitszeit (Stunden)',
+    mitarbeiter_zuweisen: 'Mitarbeiter zuweisen',
+    mitarbeiter_ausgewaehlt: 'Mitarbeiter ausgewählt',
+    weiter_zu_schritt_4_pruefen: 'Weiter zu Schritt 4: Prüfen',
+    arbeitsbeschreibung_2: 'Arbeitsbeschreibung',
+    geschaetzte_arbeitszeit: 'Geschätzte Arbeitszeit',
+    mitarbeiter: 'Mitarbeiter',
+    auftragsnummer: 'Auftragsnummer',
+    eingangsdatum: 'Eingangsdatum',
+    status: 'Status',
+    auftrag_angelegt: 'Auftrag {p0} angelegt',
+    kunde_2: 'Kunde: {p0}',
+    fahrzeug_2: 'Fahrzeug: {p0}',
+    mitarbeiter_zugewiesen: '{p0} Mitarbeiter zugewiesen',
+    weiter_auftrag_abschliessen: 'Weiter: Auftrag abschließen',
+    neue_werkstattaufnahme: 'Neue Werkstattaufnahme',
+    zurueck_zum_dashboard: 'Zurück zum Dashboard',
+    diesen_kunden: 'diesen Kunden',
+    dem_fahrzeug: 'dem Fahrzeug',
+  },
+  en: {
+    kunde: 'Kunde',
+    fahrzeug: 'Fahrzeug',
+    auftrag: 'Auftrag',
+    pruefen: 'Prüfen',
+    fertig: 'Fertig',
+    werkstattaufnahme: 'Werkstattaufnahme',
+    kunde_fahrzeug_und_auftrag_in_ei: 'Create customer, vehicle and order in one step',
+    nimm_ein_fahrzeug_in_die_werksta: 'Check a vehicle into the workshop: Select the customer, the vehicle and enter the job description.',
+    offene_auftraege: 'Open Orders',
+    kunde_suchen: 'Search customer …',
+    kein_kunde_gefunden: 'No customer found.',
+    kein_kunde_ausgewaehlt: 'No customer selected.',
+    zurueck_zu_schritt_1: 'Back to Step 1',
+    bj: 'Year {p0}',
+    kilometerstand: 'Mileage',
+    fahrzeug_suchen: 'Search vehicle …',
+    kein_fahrzeug_fuer_gefunden: 'No vehicle found for {p0}.',
+    neues_fahrzeug_anlegen: 'Add new vehicle',
+    neues_fahrzeug_fuer: 'New vehicle for',
+    kennzeichen: 'License plate *',
+    marke: 'Make *',
+    modell: 'Model *',
+    baujahr: 'Year of manufacture',
+    kraftstoffart: 'Fuel type',
+    kraftstoffart_waehlen: 'Select fuel type …',
+    wird_angelegt: 'Creating …',
+    fahrzeug_anlegen: 'Create vehicle',
+    abbrechen: 'Cancel',
+    kein_fahrzeug_ausgewaehlt: 'No vehicle selected.',
+    zurueck: 'Back',
+    eingang: '· Incoming',
+    status_offen: '· Status "Open"',
+    fuer: 'For',
+    arbeitsbeschreibung: 'Work description *',
+    was_soll_an_gemacht_werden: 'What should be done to {p0}?',
+    fertigstellungsdatum: 'Completion date',
+    ersatzteile_materialien: 'Spare parts / Materials',
+    z_b_bremsbelaege_oelfilter: 'e.g. brake pads, oil filter …',
+    geschaetzte_arbeitszeit_stunden: 'Estimated labor time (hours)',
+    mitarbeiter_zuweisen: 'Assign employee',
+    mitarbeiter_ausgewaehlt: 'Employee selected',
+    weiter_zu_schritt_4_pruefen: 'Continue to Step 4: Review',
+    arbeitsbeschreibung_2: 'Work description',
+    geschaetzte_arbeitszeit: 'Estimated labor time',
+    mitarbeiter: 'Mitarbeiter',
+    auftragsnummer: 'Order number',
+    eingangsdatum: 'Date received',
+    status: 'Status',
+    auftrag_angelegt: 'Order {p0} created',
+    kunde_2: 'Customer: {p0}',
+    fahrzeug_2: 'Vehicle: {p0}',
+    mitarbeiter_zugewiesen: '{p0} employee(s) assigned',
+    weiter_auftrag_abschliessen: 'Next: Complete Order',
+    neue_werkstattaufnahme: 'New Workshop Intake',
+    zurueck_zum_dashboard: 'Back to Dashboard',
+    diesen_kunden: 'this customer',
+    dem_fahrzeug: 'the vehicle',
+  },
+});
+
+const KRAFT_OPTIONS = LOOKUP_OPTIONS['fahrzeuge']?.['kraftstoffart'] ?? [];
 
 const DRAFT_KEY = 'intent:werkstattaufnahme';
 
@@ -69,6 +184,14 @@ function mitarbeiterName(m: Mitarbeiter): string {
 }
 
 export default function WerkstattaufnahmePage() {
+  const WIZARD_STEPS = [
+  { label: tt('kunde') },
+  { label: tt('fahrzeug') },
+  { label: tt('auftrag') },
+  { label: tt('pruefen') },
+  { label: tt('fertig') },
+];
+
   const { kunden, fahrzeuge, auftraege, mitarbeiter, fetchAll, loading, error } = useDashboardData();
 
   const [step, setStep] = useState(1);
@@ -205,11 +328,11 @@ export default function WerkstattaufnahmePage() {
   const answers = useMemo(() => {
     const result: { label: string; value: string }[] = [];
     if (step > 1 && selectedKunde) {
-      result.push({ label: 'Kunde', value: kundeName(selectedKunde) });
+      result.push({ label: tt('kunde'), value: kundeName(selectedKunde) });
     }
     if (step > 2 && selectedFahrzeug) {
       result.push({
-        label: 'Fahrzeug',
+        label: tt('fahrzeug'),
         value: `${selectedFahrzeug.fields.kennzeichen ?? ''} · ${selectedFahrzeug.fields.marke ?? ''} ${selectedFahrzeug.fields.modell ?? ''}`.trim(),
       });
     }
@@ -217,12 +340,12 @@ export default function WerkstattaufnahmePage() {
   }, [step, selectedKunde, selectedFahrzeug]);
 
   const missing: string[] = [];
-  if (!state.arbeitsbeschreibung.trim()) missing.push('Arbeitsbeschreibung');
+  if (!state.arbeitsbeschreibung.trim()) missing.push(tt('arbeitsbeschreibung_2'));
 
   return (
     <IntentWizardShell
-      title="Werkstattaufnahme"
-      subtitle="Kunde, Fahrzeug und Auftrag in einem Schritt anlegen"
+      title={tt('werkstattaufnahme')}
+      subtitle={tt('kunde_fahrzeug_und_auftrag_in_ei')}
       steps={WIZARD_STEPS}
       currentStep={step}
       onStepChange={setStep}
@@ -231,7 +354,7 @@ export default function WerkstattaufnahmePage() {
       onRetry={fetchAll}
       intro={{
         description:
-          'Nimm ein Fahrzeug in die Werkstatt auf: Wähle den Kunden, das Fahrzeug und erfasse die Arbeitsbeschreibung.',
+          tt('nimm_ein_fahrzeug_in_die_werksta'),
         requirements: ['Kundendaten', 'Fahrzeugkennzeichen', 'Fehlerbeschreibung'],
       }}
       answers={answers}
@@ -253,15 +376,15 @@ export default function WerkstattaufnahmePage() {
               title: kundeName(k),
               subtitle: [k.fields.telefon, k.fields.email].filter(Boolean).join(' · '),
               icon: <IconUser size={20} className="text-primary" />,
-              stats: [{ label: 'Offene Aufträge', value: offeneAuftraege }],
+              stats: [{ label: tt('offene_auftraege'), value: offeneAuftraege }],
             };
           })}
           onSelect={(id) => {
             setState((s) => ({ ...s, kundeId: id, fahrzeugId: '' }));
             setStep(2);
           }}
-          searchPlaceholder="Kunde suchen …"
-          emptyText="Kein Kunde gefunden."
+          searchPlaceholder={tt('kunde_suchen')}
+          emptyText={tt('kein_kunde_gefunden')}
           emptyIcon={<IconUser size={24} />}
         />
       )}
@@ -271,9 +394,9 @@ export default function WerkstattaufnahmePage() {
         <>
           {!state.kundeId ? (
             <div className="text-center space-y-3 py-8">
-              <p className="text-muted-foreground">Kein Kunde ausgewählt.</p>
+              <p className="text-muted-foreground">{tt('kein_kunde_ausgewaehlt')}</p>
               <Button variant="outline" onClick={() => setStep(1)}>
-                Zurück zu Schritt 1
+                {tt('zurueck_zu_schritt_1')}
               </Button>
             </div>
           ) : (
@@ -284,7 +407,7 @@ export default function WerkstattaufnahmePage() {
                   .filter(Boolean)
                   .join(' · '),
                 subtitle: [
-                  f.fields.baujahr ? `Bj. ${f.fields.baujahr}` : null,
+                  f.fields.baujahr ? tt('bj', { p0: f.fields.baujahr }) : null,
                   f.fields.kraftstoffart?.label,
                 ]
                   .filter(Boolean)
@@ -292,7 +415,7 @@ export default function WerkstattaufnahmePage() {
                 icon: <IconCar size={20} className="text-primary" />,
                 stats: [
                   {
-                    label: 'Kilometerstand',
+                    label: tt('kilometerstand'),
                     value:
                       f.fields.kilometerstand != null
                         ? `${f.fields.kilometerstand.toLocaleString('de-DE')} km`
@@ -304,47 +427,47 @@ export default function WerkstattaufnahmePage() {
                 setState((s) => ({ ...s, fahrzeugId: id }));
                 setStep(3);
               }}
-              searchPlaceholder="Fahrzeug suchen …"
-              emptyText={`Kein Fahrzeug für ${selectedKunde ? kundeName(selectedKunde) : 'diesen Kunden'} gefunden.`}
+              searchPlaceholder={tt('fahrzeug_suchen')}
+              emptyText={tt('kein_fahrzeug_fuer_gefunden', { p0: selectedKunde ? kundeName(selectedKunde) : tt('diesen_kunden') })}
               emptyIcon={<IconCar size={24} />}
-              createLabel="Neues Fahrzeug anlegen"
+              createLabel={tt('neues_fahrzeug_anlegen')}
               onCreateNew={() => setShowCreateFahrzeug(true)}
               createDialog={
                 showCreateFahrzeug ? (
                   <div className="rounded-2xl border p-4 space-y-3">
                     <p className="text-sm font-medium">
-                      Neues Fahrzeug für{' '}
-                      {selectedKunde ? kundeName(selectedKunde) : 'diesen Kunden'}
+                      {tt('neues_fahrzeug_fuer')}{' '}
+                      {selectedKunde ? kundeName(selectedKunde) : tt('diesen_kunden')}
                     </p>
                     <Input
                       value={newKennzeichen}
                       onChange={(e) => setNewKennzeichen(e.target.value)}
-                      placeholder="Kennzeichen *"
+                      placeholder={tt('kennzeichen')}
                     />
                     <Input
                       value={newMarke}
                       onChange={(e) => setNewMarke(e.target.value)}
-                      placeholder="Marke *"
+                      placeholder={tt('marke')}
                     />
                     <Input
                       value={newModell}
                       onChange={(e) => setNewModell(e.target.value)}
-                      placeholder="Modell *"
+                      placeholder={tt('modell')}
                     />
                     <Input
                       type="number"
                       value={newBaujahr}
                       onChange={(e) => setNewBaujahr(e.target.value)}
-                      placeholder="Baujahr"
+                      placeholder={tt('baujahr')}
                       min={1900}
                       max={new Date().getFullYear()}
                     />
                     <Select value={newKraftKey} onValueChange={setNewKraftKey}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Kraftstoffart" />
+                        <SelectValue placeholder={tt('kraftstoffart')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="none">Kraftstoffart wählen …</SelectItem>
+                        <SelectItem value="none">{tt('kraftstoffart_waehlen')}</SelectItem>
                         {KRAFT_OPTIONS.map((o) => (
                           <SelectItem key={o.key} value={o.key}>
                             {o.label}
@@ -358,13 +481,13 @@ export default function WerkstattaufnahmePage() {
                         onClick={handleCreateFahrzeug}
                       >
                         <IconPlus size={16} className="mr-1" />
-                        {creatingFahrzeug ? 'Wird angelegt …' : 'Fahrzeug anlegen'}
+                        {(creatingFahrzeug ? tt('wird_angelegt') : tt('fahrzeug_anlegen'))}
                       </Button>
                       <Button
                         variant="outline"
                         onClick={() => setShowCreateFahrzeug(false)}
                       >
-                        Abbrechen
+                        {tt('abbrechen')}
                       </Button>
                     </div>
                   </div>
@@ -381,10 +504,10 @@ export default function WerkstattaufnahmePage() {
           {(!state.kundeId || !state.fahrzeugId) ? (
             <div className="text-center space-y-3 py-8">
               <p className="text-muted-foreground">
-                {!state.kundeId ? 'Kein Kunde ausgewählt.' : 'Kein Fahrzeug ausgewählt.'}
+                {(!state.kundeId ? tt('kein_kunde_ausgewaehlt') : tt('kein_fahrzeug_ausgewaehlt'))}
               </p>
               <Button variant="outline" onClick={() => setStep(!state.kundeId ? 1 : 2)}>
-                Zurück
+                {tt('zurueck')}
               </Button>
             </div>
           ) : (
@@ -392,10 +515,10 @@ export default function WerkstattaufnahmePage() {
               <div className="rounded-2xl border bg-secondary/40 p-4 space-y-1">
                 <p className="text-sm font-medium flex items-center gap-2">
                   <IconClipboardList size={16} className="text-primary" />
-                  Auftrag {auftragsnummer} · Eingang {eingangsdatum} · Status „Offen"
+                  {tt('auftrag')} {auftragsnummer} {tt('eingang')} {eingangsdatum} {tt('status_offen')}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Für {selectedKunde ? kundeName(selectedKunde) : '—'} ·{' '}
+                  {tt('fuer')} {selectedKunde ? kundeName(selectedKunde) : '—'} ·{' '}
                   {selectedFahrzeug
                     ? `${selectedFahrzeug.fields.kennzeichen ?? ''} ${selectedFahrzeug.fields.marke ?? ''} ${selectedFahrzeug.fields.modell ?? ''}`.trim()
                     : '—'}
@@ -405,21 +528,21 @@ export default function WerkstattaufnahmePage() {
               <div className="space-y-3">
                 <div>
                   <label className="text-sm font-medium mb-1 block">
-                    Arbeitsbeschreibung *
+                    {tt('arbeitsbeschreibung')}
                   </label>
                   <Textarea
                     value={state.arbeitsbeschreibung}
                     onChange={(e) =>
                       setState((s) => ({ ...s, arbeitsbeschreibung: e.target.value }))
                     }
-                    placeholder={`Was soll an ${selectedFahrzeug?.fields.kennzeichen ?? 'dem Fahrzeug'} gemacht werden?`}
+                    placeholder={tt('was_soll_an_gemacht_werden', { p0: selectedFahrzeug?.fields.kennzeichen ?? tt('dem_fahrzeug') })}
                     rows={3}
                   />
                 </div>
 
                 <div>
                   <label className="text-sm font-medium mb-1 block">
-                    Fertigstellungsdatum
+                    {tt('fertigstellungsdatum')}
                   </label>
                   <Input
                     type="date"
@@ -432,21 +555,21 @@ export default function WerkstattaufnahmePage() {
 
                 <div>
                   <label className="text-sm font-medium mb-1 block">
-                    Ersatzteile / Materialien
+                    {tt('ersatzteile_materialien')}
                   </label>
                   <Textarea
                     value={state.ersatzteile}
                     onChange={(e) =>
                       setState((s) => ({ ...s, ersatzteile: e.target.value }))
                     }
-                    placeholder="z. B. Bremsbeläge, Ölfilter …"
+                    placeholder={tt('z_b_bremsbelaege_oelfilter')}
                     rows={2}
                   />
                 </div>
 
                 <div>
                   <label className="text-sm font-medium mb-1 block">
-                    Geschätzte Arbeitszeit (Stunden)
+                    {tt('geschaetzte_arbeitszeit_stunden')}
                   </label>
                   <Input
                     type="number"
@@ -462,7 +585,7 @@ export default function WerkstattaufnahmePage() {
 
                 <div>
                   <label className="text-sm font-medium mb-2 block">
-                    Mitarbeiter zuweisen
+                    {tt('mitarbeiter_zuweisen')}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {mitarbeiter.map((m) => {
@@ -497,7 +620,7 @@ export default function WerkstattaufnahmePage() {
                   </div>
                   {state.mitarbeiterIds.length > 0 && (
                     <p className="text-xs text-muted-foreground mt-1">
-                      {state.mitarbeiterIds.length} Mitarbeiter ausgewählt
+                      {state.mitarbeiterIds.length} {tt('mitarbeiter_ausgewaehlt')}
                     </p>
                   )}
                 </div>
@@ -508,7 +631,7 @@ export default function WerkstattaufnahmePage() {
                 disabled={!state.arbeitsbeschreibung.trim()}
                 onClick={() => setStep(4)}
               >
-                Weiter zu Schritt 4: Prüfen
+                {tt('weiter_zu_schritt_4_pruefen')}
               </Button>
             </>
           )}
@@ -520,40 +643,40 @@ export default function WerkstattaufnahmePage() {
         <SummaryStep
           items={[
             {
-              label: 'Kunde',
+              label: tt('kunde'),
               value: selectedKunde ? kundeName(selectedKunde) : '—',
               step: 1,
             },
             {
-              label: 'Fahrzeug',
+              label: tt('fahrzeug'),
               value: selectedFahrzeug
                 ? `${selectedFahrzeug.fields.kennzeichen ?? ''} · ${selectedFahrzeug.fields.marke ?? ''} ${selectedFahrzeug.fields.modell ?? ''}`.trim()
                 : '—',
               step: 2,
             },
             {
-              label: 'Arbeitsbeschreibung',
+              label: tt('arbeitsbeschreibung_2'),
               value: state.arbeitsbeschreibung || '—',
               step: 3,
             },
             ...(state.fertigstellungsdatum
-              ? [{ label: 'Fertigstellungsdatum', value: state.fertigstellungsdatum, step: 3 as number }]
+              ? [{ label: tt('fertigstellungsdatum'), value: state.fertigstellungsdatum, step: 3 as number }]
               : []),
             ...(state.arbeitszeitStunden
               ? [
                   {
-                    label: 'Geschätzte Arbeitszeit',
+                    label: tt('geschaetzte_arbeitszeit'),
                     value: `${state.arbeitszeitStunden} h`,
                     step: 3 as number,
                   },
                 ]
               : []),
             ...(selectedMitarbeiterNames
-              ? [{ label: 'Mitarbeiter', value: selectedMitarbeiterNames, step: 3 as number }]
+              ? [{ label: tt('mitarbeiter'), value: selectedMitarbeiterNames, step: 3 as number }]
               : []),
-            { label: 'Auftragsnummer', value: auftragsnummer },
-            { label: 'Eingangsdatum', value: eingangsdatum },
-            { label: 'Status', value: 'Offen' },
+            { label: tt('auftragsnummer'), value: auftragsnummer },
+            { label: tt('eingangsdatum'), value: eingangsdatum },
+            { label: tt('status'), value: 'Offen' },
           ]}
           onEdit={setStep}
           whatHappensNext={'Der Auftrag wird mit Status \u201eOffen\u201c angelegt und kann direkt weiterbearbeitet werden.'}
@@ -570,26 +693,26 @@ export default function WerkstattaufnahmePage() {
       {/* Schritt 5: Fertig */}
       {step === 5 && result && (
         <SuccessStep
-          title={`Auftrag ${result.auftragsnummer} angelegt`}
+          title={tt('auftrag_angelegt', { p0: result.auftragsnummer })}
           details={[
-            `Kunde: ${result.kundeName}`,
-            `Fahrzeug: ${result.fahrzeugLabel}`,
+            tt('kunde_2', { p0: result.kundeName }),
+            tt('fahrzeug_2', { p0: result.fahrzeugLabel }),
             'Status „Offen" gesetzt',
             ...(state.mitarbeiterIds.length > 0
-              ? [`${state.mitarbeiterIds.length} Mitarbeiter zugewiesen`]
+              ? [tt('mitarbeiter_zugewiesen', { p0: state.mitarbeiterIds.length })]
               : []),
           ]}
           actions={[
             {
-              label: 'Weiter: Auftrag abschließen',
+              label: tt('weiter_auftrag_abschliessen'),
               href: `#/intents/auftrag-abschliessen?auftragId=${result.auftragId}`,
             },
             {
-              label: 'Neue Werkstattaufnahme',
+              label: tt('neue_werkstattaufnahme'),
               onClick: resetWizard,
             },
             {
-              label: 'Zurück zum Dashboard',
+              label: tt('zurueck_zum_dashboard'),
               href: '#/',
             },
           ]}

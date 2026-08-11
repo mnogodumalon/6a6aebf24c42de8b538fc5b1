@@ -4,6 +4,7 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 import { SatelliteSection } from '@/components/SatelliteSection';
 
 export interface MitarbeiterDetailsProps {
@@ -25,19 +26,19 @@ export function MitarbeiterDetails({
 }: MitarbeiterDetailsProps) {
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Vorname" value={record.fields.vorname} format="text" />
-        <RecordField label="Nachname" value={record.fields.nachname} format="text" />
-        <RecordField label="Position" value={record.fields.position} format="pill" />
-        <RecordField label="Telefonnummer" value={record.fields.telefon} format="text" />
-        <RecordField label="E-Mail-Adresse" value={record.fields.email} format="email" />
-        <RecordField label="Notizen" value={record.fields.notizen} format="longtext" className="md:col-span-2" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('mitarbeiter', 'vorname')} value={record.fields.vorname} format="text" />
+        <RecordField label={fieldLabel('mitarbeiter', 'nachname')} value={record.fields.nachname} format="text" />
+        <RecordField label={fieldLabel('mitarbeiter', 'position')} value={record.fields.position} format="pill" />
+        <RecordField label={fieldLabel('mitarbeiter', 'telefon')} value={record.fields.telefon} format="text" />
+        <RecordField label={fieldLabel('mitarbeiter', 'email')} value={record.fields.email} format="email" />
+        <RecordField label={fieldLabel('mitarbeiter', 'notizen')} value={record.fields.notizen} format="longtext" className="md:col-span-2" />
       </RecordSection>
 
       <SatelliteSection
-        title="Aufträge"
+        title={appLabel('auftraege')}
         items={auftraegeList.filter(r => Array.isArray(r.fields.mitarbeiter) && r.fields.mitarbeiter.some((u: unknown) => extractRecordId(u) === record.record_id))}
-        map={r => ({ name: r.fields.auftragsnummer ?? 'Aufträge', meta: r.fields.eingangsdatum })}
+        map={r => ({ name: r.fields.auftragsnummer ?? appLabel('auftraege'), meta: r.fields.eingangsdatum })}
         onOpen={onOpenAuftraege}
         onAdd={onAddAuftraege}
         getKey={r => r.record_id}

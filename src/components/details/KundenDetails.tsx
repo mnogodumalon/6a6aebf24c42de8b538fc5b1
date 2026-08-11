@@ -4,6 +4,7 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 import { SatelliteSection } from '@/components/SatelliteSection';
 
 export interface KundenDetailsProps {
@@ -34,31 +35,31 @@ export function KundenDetails({
 }: KundenDetailsProps) {
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Nachname" value={record.fields.nachname} format="text" />
-        <RecordField label="Telefonnummer" value={record.fields.telefon} format="text" />
-        <RecordField label="E-Mail-Adresse" value={record.fields.email} format="email" />
-        <RecordField label="Straße" value={record.fields.strasse} format="text" />
-        <RecordField label="Hausnummer" value={record.fields.hausnummer} format="text" />
-        <RecordField label="Postleitzahl" value={record.fields.postleitzahl} format="text" />
-        <RecordField label="Ort" value={record.fields.ort} format="text" />
-        <RecordField label="Notizen" value={record.fields.notizen} format="longtext" className="md:col-span-2" />
-        <RecordField label="Vorname" value={record.fields.vorname} format="text" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('kunden', 'nachname')} value={record.fields.nachname} format="text" />
+        <RecordField label={fieldLabel('kunden', 'telefon')} value={record.fields.telefon} format="text" />
+        <RecordField label={fieldLabel('kunden', 'email')} value={record.fields.email} format="email" />
+        <RecordField label={fieldLabel('kunden', 'strasse')} value={record.fields.strasse} format="text" />
+        <RecordField label={fieldLabel('kunden', 'hausnummer')} value={record.fields.hausnummer} format="text" />
+        <RecordField label={fieldLabel('kunden', 'postleitzahl')} value={record.fields.postleitzahl} format="text" />
+        <RecordField label={fieldLabel('kunden', 'ort')} value={record.fields.ort} format="text" />
+        <RecordField label={fieldLabel('kunden', 'notizen')} value={record.fields.notizen} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('kunden', 'vorname')} value={record.fields.vorname} format="text" />
       </RecordSection>
 
       <SatelliteSection
-        title="Fahrzeuge"
+        title={appLabel('fahrzeuge')}
         items={fahrzeugeList.filter(r => extractRecordId(r.fields.kunde) === record.record_id)}
-        map={r => ({ name: r.fields.kennzeichen ?? 'Fahrzeuge', meta: undefined })}
+        map={r => ({ name: r.fields.kennzeichen ?? appLabel('fahrzeuge'), meta: undefined })}
         onOpen={onOpenFahrzeuge}
         onAdd={onAddFahrzeuge}
         getKey={r => r.record_id}
       />
 
       <SatelliteSection
-        title="Aufträge"
+        title={appLabel('auftraege')}
         items={auftraegeList.filter(r => extractRecordId(r.fields.kunde) === record.record_id)}
-        map={r => ({ name: r.fields.auftragsnummer ?? 'Aufträge', meta: r.fields.eingangsdatum })}
+        map={r => ({ name: r.fields.auftragsnummer ?? appLabel('auftraege'), meta: r.fields.eingangsdatum })}
         onOpen={onOpenAuftraege}
         onAdd={onAddAuftraege}
         getKey={r => r.record_id}

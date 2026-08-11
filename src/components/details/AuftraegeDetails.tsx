@@ -4,6 +4,7 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 import { SatelliteSection } from '@/components/SatelliteSection';
 
 export interface AuftraegeDetailsProps {
@@ -44,28 +45,28 @@ export function AuftraegeDetails({
   const fahrzeugTarget = fahrzeugeList.find(r => r.record_id === extractRecordId(record.fields.fahrzeug));
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Auftragsnummer" value={record.fields.auftragsnummer} format="text" />
-        <RecordField label="Eingangsdatum" value={record.fields.eingangsdatum} format="date" />
-        <RecordField label="Geplantes Fertigstellungsdatum" value={record.fields.fertigstellungsdatum} format="date" />
-        <RecordField label="Status" value={record.fields.status} format="pill" />
-        <RecordField label="Arbeitsbeschreibung" value={record.fields.arbeitsbeschreibung} format="longtext" className="md:col-span-2" />
-        <RecordField label="Ersatzteile / Material" value={record.fields.ersatzteile} format="longtext" className="md:col-span-2" />
-        <RecordField label="Arbeitszeit (Stunden)" value={record.fields.arbeitszeit_stunden} format="text" />
-        <RecordField label="Zuständige Mitarbeiter" value={Array.isArray(record.fields.mitarbeiter) ? record.fields.mitarbeiter.map((u: unknown) => mitarbeiterList.find(t => t.record_id === extractRecordId(u))?.fields.vorname ?? '—').join(', ') : null} format="text" />
-        <RecordField label="Interne Notizen" value={record.fields.interne_notizen} format="longtext" className="md:col-span-2" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('auftraege', 'auftragsnummer')} value={record.fields.auftragsnummer} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'eingangsdatum')} value={record.fields.eingangsdatum} format="date" />
+        <RecordField label={fieldLabel('auftraege', 'fertigstellungsdatum')} value={record.fields.fertigstellungsdatum} format="date" />
+        <RecordField label={fieldLabel('auftraege', 'status')} value={record.fields.status} format="pill" />
+        <RecordField label={fieldLabel('auftraege', 'arbeitsbeschreibung')} value={record.fields.arbeitsbeschreibung} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('auftraege', 'ersatzteile')} value={record.fields.ersatzteile} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('auftraege', 'arbeitszeit_stunden')} value={record.fields.arbeitszeit_stunden} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'mitarbeiter')} value={Array.isArray(record.fields.mitarbeiter) ? record.fields.mitarbeiter.map((u: unknown) => mitarbeiterList.find(t => t.record_id === extractRecordId(u))?.fields.vorname ?? '—').join(', ') : null} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'interne_notizen')} value={record.fields.interne_notizen} format="longtext" className="md:col-span-2" />
       </RecordSection>
 
       {/* N:1 — verknüpfte Records: IMMER klickbar, nie eine Text-Sackgasse. */}
-      <RecordSection title="Verknüpft" cols={2}>
+      <RecordSection title={t('relations')} cols={2}>
         <RecordRelation
-          label="Kunde"
+          label={fieldLabel('auftraege', 'kunde')}
           name={kundeTarget?.fields.nachname ?? '—'}
           meta={[kundeTarget?.fields.telefon, kundeTarget?.fields.email].filter(Boolean).join(' · ') || undefined}
           onClick={kundeTarget && onOpenKunden ? () => onOpenKunden!(kundeTarget!) : undefined}
         />
         <RecordRelation
-          label="Fahrzeug"
+          label={fieldLabel('auftraege', 'fahrzeug')}
           name={fahrzeugTarget?.fields.kennzeichen ?? '—'}
           meta={[fahrzeugTarget?.fields.marke, fahrzeugTarget?.fields.modell].filter(Boolean).join(' · ') || undefined}
           onClick={fahrzeugTarget && onOpenFahrzeuge ? () => onOpenFahrzeuge!(fahrzeugTarget!) : undefined}
@@ -73,9 +74,9 @@ export function AuftraegeDetails({
       </RecordSection>
 
       <SatelliteSection
-        title="Rechnungen"
+        title={appLabel('rechnungen')}
         items={rechnungenList.filter(r => extractRecordId(r.fields.auftrag) === record.record_id)}
-        map={r => ({ name: r.fields.rechnungsnummer ?? 'Rechnungen', meta: r.fields.rechnungsdatum })}
+        map={r => ({ name: r.fields.rechnungsnummer ?? appLabel('rechnungen'), meta: r.fields.rechnungsdatum })}
         onOpen={onOpenRechnungen}
         onAdd={onAddRechnungen}
         getKey={r => r.record_id}

@@ -4,6 +4,7 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 import { SatelliteSection } from '@/components/SatelliteSection';
 
 export interface FahrzeugeDetailsProps {
@@ -32,20 +33,20 @@ export function FahrzeugeDetails({
   const kundeTarget = kundenList.find(r => r.record_id === extractRecordId(record.fields.kunde));
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Kennzeichen" value={record.fields.kennzeichen} format="text" />
-        <RecordField label="Marke" value={record.fields.marke} format="text" />
-        <RecordField label="Modell" value={record.fields.modell} format="text" />
-        <RecordField label="Baujahr" value={record.fields.baujahr} format="text" />
-        <RecordField label="Fahrgestellnummer (FIN)" value={record.fields.fahrgestellnummer} format="text" />
-        <RecordField label="Kilometerstand (km)" value={record.fields.kilometerstand} format="text" />
-        <RecordField label="Kraftstoffart" value={record.fields.kraftstoffart} format="pill" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('fahrzeuge', 'kennzeichen')} value={record.fields.kennzeichen} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'marke')} value={record.fields.marke} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'modell')} value={record.fields.modell} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'baujahr')} value={record.fields.baujahr} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'fahrgestellnummer')} value={record.fields.fahrgestellnummer} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'kilometerstand')} value={record.fields.kilometerstand} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'kraftstoffart')} value={record.fields.kraftstoffart} format="pill" />
       </RecordSection>
 
       {/* N:1 — verknüpfte Records: IMMER klickbar, nie eine Text-Sackgasse. */}
-      <RecordSection title="Verknüpft" cols={1}>
+      <RecordSection title={t('relations')} cols={1}>
         <RecordRelation
-          label="Kunde"
+          label={fieldLabel('fahrzeuge', 'kunde')}
           name={kundeTarget?.fields.nachname ?? '—'}
           meta={[kundeTarget?.fields.telefon, kundeTarget?.fields.email].filter(Boolean).join(' · ') || undefined}
           onClick={kundeTarget && onOpenKunden ? () => onOpenKunden!(kundeTarget!) : undefined}
@@ -53,9 +54,9 @@ export function FahrzeugeDetails({
       </RecordSection>
 
       <SatelliteSection
-        title="Aufträge"
+        title={appLabel('auftraege')}
         items={auftraegeList.filter(r => extractRecordId(r.fields.fahrzeug) === record.record_id)}
-        map={r => ({ name: r.fields.auftragsnummer ?? 'Aufträge', meta: r.fields.eingangsdatum })}
+        map={r => ({ name: r.fields.auftragsnummer ?? appLabel('auftraege'), meta: r.fields.eingangsdatum })}
         onOpen={onOpenAuftraege}
         onAdd={onAddAuftraege}
         getKey={r => r.record_id}

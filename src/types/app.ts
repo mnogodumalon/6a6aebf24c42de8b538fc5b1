@@ -1,3 +1,5 @@
+import { lookupLabel } from '@/i18n';
+
 // AUTOMATICALLY GENERATED TYPES - DO NOT EDIT
 
 export type LookupValue = { key: string; label: string };
@@ -145,17 +147,17 @@ export const APP_IDS = {
 
 export const LOOKUP_OPTIONS: Record<string, Record<string, {key: string, label: string}[]>> = {
   'fahrzeuge': {
-    kraftstoffart: [{ key: "benzin", label: "Benzin" }, { key: "diesel", label: "Diesel" }, { key: "elektro", label: "Elektro" }, { key: "hybrid", label: "Hybrid" }, { key: "erdgas_cng", label: "Erdgas (CNG)" }, { key: "wasserstoff", label: "Wasserstoff" }, { key: "sonstige", label: "Sonstige" }],
+    kraftstoffart: [{ key: "benzin", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "benzin") ?? "Benzin"; } }, { key: "diesel", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "diesel") ?? "Diesel"; } }, { key: "elektro", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "elektro") ?? "Elektro"; } }, { key: "hybrid", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "hybrid") ?? "Hybrid"; } }, { key: "erdgas_cng", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "erdgas_cng") ?? "Erdgas (CNG)"; } }, { key: "wasserstoff", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "wasserstoff") ?? "Wasserstoff"; } }, { key: "sonstige", get label() { return lookupLabel('fahrzeuge', 'kraftstoffart', "sonstige") ?? "Sonstige"; } }],
   },
   'mitarbeiter': {
-    position: [{ key: "serviceberater", label: "Serviceberater/in" }, { key: "werkstattleiter", label: "Werkstattleiter/in" }, { key: "auszubildender", label: "Auszubildende/r" }, { key: "sonstige", label: "Sonstige" }, { key: "kfz_mechatroniker", label: "Kfz-Mechatroniker/in" }],
+    position: [{ key: "serviceberater", get label() { return lookupLabel('mitarbeiter', 'position', "serviceberater") ?? "Serviceberater/in"; } }, { key: "werkstattleiter", get label() { return lookupLabel('mitarbeiter', 'position', "werkstattleiter") ?? "Werkstattleiter/in"; } }, { key: "auszubildender", get label() { return lookupLabel('mitarbeiter', 'position', "auszubildender") ?? "Auszubildende/r"; } }, { key: "sonstige", get label() { return lookupLabel('mitarbeiter', 'position', "sonstige") ?? "Sonstige"; } }, { key: "kfz_mechatroniker", get label() { return lookupLabel('mitarbeiter', 'position', "kfz_mechatroniker") ?? "Kfz-Mechatroniker/in"; } }],
   },
   'auftraege': {
-    status: [{ key: "offen", label: "Offen" }, { key: "in_bearbeitung", label: "In Bearbeitung" }, { key: "warten_auf_teile", label: "Warten auf Teile" }, { key: "abgeschlossen", label: "Abgeschlossen" }, { key: "storniert", label: "Storniert" }],
+    status: [{ key: "offen", get label() { return lookupLabel('auftraege', 'status', "offen") ?? "Offen"; } }, { key: "in_bearbeitung", get label() { return lookupLabel('auftraege', 'status', "in_bearbeitung") ?? "In Bearbeitung"; } }, { key: "warten_auf_teile", get label() { return lookupLabel('auftraege', 'status', "warten_auf_teile") ?? "Warten auf Teile"; } }, { key: "abgeschlossen", get label() { return lookupLabel('auftraege', 'status', "abgeschlossen") ?? "Abgeschlossen"; } }, { key: "storniert", get label() { return lookupLabel('auftraege', 'status', "storniert") ?? "Storniert"; } }],
   },
   'rechnungen': {
-    zahlungsstatus: [{ key: "offen", label: "Offen" }, { key: "bezahlt", label: "Bezahlt" }, { key: "teilweise_bezahlt", label: "Teilweise bezahlt" }, { key: "ueberfaellig", label: "Überfällig" }, { key: "storniert", label: "Storniert" }],
-    zahlungsart: [{ key: "bar", label: "Bar" }, { key: "ec_karte", label: "EC-Karte" }, { key: "kreditkarte", label: "Kreditkarte" }, { key: "ueberweisung", label: "Überweisung" }, { key: "sonstige", label: "Sonstige" }],
+    zahlungsstatus: [{ key: "offen", get label() { return lookupLabel('rechnungen', 'zahlungsstatus', "offen") ?? "Offen"; } }, { key: "bezahlt", get label() { return lookupLabel('rechnungen', 'zahlungsstatus', "bezahlt") ?? "Bezahlt"; } }, { key: "teilweise_bezahlt", get label() { return lookupLabel('rechnungen', 'zahlungsstatus', "teilweise_bezahlt") ?? "Teilweise bezahlt"; } }, { key: "ueberfaellig", get label() { return lookupLabel('rechnungen', 'zahlungsstatus', "ueberfaellig") ?? "Überfällig"; } }, { key: "storniert", get label() { return lookupLabel('rechnungen', 'zahlungsstatus', "storniert") ?? "Storniert"; } }],
+    zahlungsart: [{ key: "bar", get label() { return lookupLabel('rechnungen', 'zahlungsart', "bar") ?? "Bar"; } }, { key: "ec_karte", get label() { return lookupLabel('rechnungen', 'zahlungsart', "ec_karte") ?? "EC-Karte"; } }, { key: "kreditkarte", get label() { return lookupLabel('rechnungen', 'zahlungsart', "kreditkarte") ?? "Kreditkarte"; } }, { key: "ueberweisung", get label() { return lookupLabel('rechnungen', 'zahlungsart', "ueberweisung") ?? "Überweisung"; } }, { key: "sonstige", get label() { return lookupLabel('rechnungen', 'zahlungsart', "sonstige") ?? "Sonstige"; } }],
   },
 };
 

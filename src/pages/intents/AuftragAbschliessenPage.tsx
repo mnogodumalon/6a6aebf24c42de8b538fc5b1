@@ -23,16 +23,117 @@ import { LivingAppsService, createRecordUrl } from '@/services/livingAppsService
 import { APP_IDS, LOOKUP_OPTIONS } from '@/types/app';
 import { formatDate, formatCurrency, lookupKey } from '@/lib/formatters';
 
+import { makeT } from '@/i18n';
+
+const tt = makeT({
+  de: {
+    ohne_nummer: '(ohne Nummer)',
+    auftrag: 'Auftrag',
+    details: 'Details',
+    rechnung: 'Rechnung',
+    pruefen: 'Prüfen',
+    fertig: 'Fertig',
+    auftrag_abschliessen: 'Auftrag abschließen',
+    status_setzen_und_rechnung_erste: 'Status setzen und Rechnung erstellen',
+    schliesst_einen_offenen_auftrag: 'Schließt einen offenen Auftrag ab, erfasst die Arbeitsdetails und erstellt direkt die zugehörige Rechnung.',
+    eingang: 'Eingang: {p0}',
+    text_txt: '',
+    fertig_2: 'Fertig: {p0}',
+    arbeitszeit: 'Arbeitszeit',
+    auftrag_suchen: 'Auftrag suchen …',
+    keine_offenen_auftraege_gefunden: 'Keine offenen Aufträge gefunden',
+    kein_auftrag_ausgewaehlt: 'Kein Auftrag ausgewählt.',
+    zurueck_zu_schritt_1: 'Zurück zu Schritt 1',
+    abschluss_details_fuer: 'Abschluss-Details für',
+    tatsaechliche_arbeitszeit_stunde: 'Tatsächliche Arbeitszeit (Stunden)',
+    verwendete_ersatzteile: 'Verwendete Ersatzteile',
+    oelfilter_luftfilter: 'Ölfilter, Luftfilter, …',
+    interne_notizen: 'Interne Notizen',
+    nur_intern_sichtbar: 'Nur intern sichtbar …',
+    weiter_zu_schritt_3_rechnung: 'Weiter zu Schritt 3: Rechnung',
+    rechnung_fuer: 'Rechnung für',
+    rechnungsnummer: 'Rechnungsnummer',
+    datum: 'Datum',
+    nettobetrag: 'Nettobetrag (€)',
+    netto: 'Netto',
+    mwst_19: 'MwSt. 19 %',
+    brutto: 'Brutto',
+    zahlungsart: 'Zahlungsart',
+    zahlungsart_waehlen: 'Zahlungsart wählen …',
+    keine_angabe: 'Keine Angabe',
+    faelligkeitsdatum: 'Fälligkeitsdatum',
+    notizen_zur_rechnung: 'Notizen zur Rechnung',
+    zahlungshinweise_rabatte: 'Zahlungshinweise, Rabatte, …',
+    weiter_zu_schritt_4_pruefen: 'Weiter zu Schritt 4: Prüfen',
+    ersatzteile: 'Ersatzteile',
+    nettobetrag_2: 'Nettobetrag',
+    bruttobetrag_inkl_19_mwst: 'Bruttobetrag (inkl. 19 % MwSt.)',
+    der_auftrag_wird_als_abgeschloss: 'Der Auftrag wird als „Abgeschlossen" markiert und die Rechnung {p0} mit dem Status „Offen" angelegt.',
+    rechnung_erstellt: 'Rechnung {p0} erstellt',
+    auftrag_als_abgeschlossen_markie: 'Auftrag {p0} als „Abgeschlossen" markiert',
+    rechnung_ueber_brutto_angelegt: 'Rechnung über {p0} (brutto) angelegt',
+    zahlungseingang_erfassen: 'Zahlungseingang erfassen',
+    weiteren_auftrag_abschliessen: 'Weiteren Auftrag abschließen',
+    zum_dashboard: 'Zum Dashboard',
+    abgeschlossener_auftrag: 'Abgeschlossener Auftrag',
+    nettobetrag_fuer_rechnung: 'Nettobetrag für die Rechnung',
+  },
+  en: {
+    ohne_nummer: '(ohne Nummer)',
+    auftrag: 'Auftrag',
+    details: 'Details',
+    rechnung: 'Rechnung',
+    pruefen: 'Prüfen',
+    fertig: 'Fertig',
+    auftrag_abschliessen: 'Auftrag abschließen',
+    status_setzen_und_rechnung_erste: 'Status setzen und Rechnung erstellen',
+    schliesst_einen_offenen_auftrag: 'Schließt einen offenen Auftrag ab, erfasst die Arbeitsdetails und erstellt direkt die zugehörige Rechnung.',
+    eingang: 'Eingang: {p0}',
+    text_txt: '',
+    fertig_2: 'Done: {p0}',
+    arbeitszeit: 'Working Hours',
+    auftrag_suchen: 'Search order …',
+    keine_offenen_auftraege_gefunden: 'No open orders found',
+    kein_auftrag_ausgewaehlt: 'No order selected.',
+    zurueck_zu_schritt_1: 'Back to Step 1',
+    abschluss_details_fuer: 'Completion Details for',
+    tatsaechliche_arbeitszeit_stunde: 'Actual Working Hours (hours)',
+    verwendete_ersatzteile: 'Spare Parts Used',
+    oelfilter_luftfilter: 'Oil filter, air filter, …',
+    interne_notizen: 'Internal Notes',
+    nur_intern_sichtbar: 'Visible internally only …',
+    weiter_zu_schritt_3_rechnung: 'Continue to Step 3: Invoice',
+    rechnung_fuer: 'Invoice for',
+    rechnungsnummer: 'Invoice Number',
+    datum: 'Date',
+    nettobetrag: 'Net Amount (€)',
+    netto: 'Net',
+    mwst_19: 'VAT 19 %',
+    brutto: 'Gross',
+    zahlungsart: 'Payment Method',
+    zahlungsart_waehlen: 'Select payment method …',
+    keine_angabe: 'Not specified',
+    faelligkeitsdatum: 'Due Date',
+    notizen_zur_rechnung: 'Invoice Notes',
+    zahlungshinweise_rabatte: 'Payment instructions, discounts, …',
+    weiter_zu_schritt_4_pruefen: 'Continue to Step 4: Review',
+    ersatzteile: 'Spare Parts',
+    nettobetrag_2: 'Net Amount',
+    bruttobetrag_inkl_19_mwst: 'Gross Amount (incl. 19 % VAT)',
+    der_auftrag_wird_als_abgeschloss: 'The order will be marked as "Completed" and invoice {p0} will be created with status "Open".',
+    rechnung_erstellt: 'Invoice {p0} created',
+    auftrag_als_abgeschlossen_markie: 'Order {p0} marked as "Completed"',
+    rechnung_ueber_brutto_angelegt: 'Invoice for {p0} (gross) created',
+    zahlungseingang_erfassen: 'Record Payment',
+    weiteren_auftrag_abschliessen: 'Complete Another Order',
+    zum_dashboard: 'Go to Dashboard',
+    abgeschlossener_auftrag: 'Completed Order',
+    nettobetrag_fuer_rechnung: 'Net Amount for the Invoice',
+  },
+});
+
 const ZAHLUNGSART_OPTIONS = LOOKUP_OPTIONS['rechnungen']?.['zahlungsart'] ?? [];
 const ELIGIBLE_STATUSES = new Set(['offen', 'in_bearbeitung', 'warten_auf_teile']);
-
-const STEPS = [
-  { label: 'Auftrag' },
-  { label: 'Details' },
-  { label: 'Rechnung' },
-  { label: 'Prüfen' },
-  { label: 'Fertig' },
-];
 
 interface WizardState {
   auftragId: string;
@@ -57,10 +158,18 @@ const INITIAL_STATE: WizardState = {
 };
 
 function auftragTitle(a: { fields: { auftragsnummer?: string; arbeitsbeschreibung?: string } }): string {
-  return a.fields.auftragsnummer ?? '(ohne Nummer)';
+  return a.fields.auftragsnummer ?? tt('ohne_nummer');
 }
 
 export default function AuftragAbschliessenPage() {
+  const STEPS = [
+  { label: tt('auftrag') },
+  { label: tt('details') },
+  { label: tt('rechnung') },
+  { label: tt('pruefen') },
+  { label: tt('fertig') },
+];
+
   const { auftraege, rechnungen, loading, error, fetchAll } = useDashboardData();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -154,16 +263,16 @@ export default function AuftragAbschliessenPage() {
   };
 
   const missing: string[] = [];
-  if (!state.betragNetto || betragNetto <= 0) missing.push('Nettobetrag');
+  if (!state.betragNetto || betragNetto <= 0) missing.push(tt('nettobetrag_2'));
 
   const answers = step > 1 && selectedAuftrag
-    ? [{ label: 'Auftrag', value: auftragTitle(selectedAuftrag) }]
+    ? [{ label: tt('auftrag'), value: auftragTitle(selectedAuftrag) }]
     : undefined;
 
   return (
     <IntentWizardShell
-      title="Auftrag abschließen"
-      subtitle="Status setzen und Rechnung erstellen"
+      title={tt('auftrag_abschliessen')}
+      subtitle={tt('status_setzen_und_rechnung_erste')}
       steps={STEPS}
       currentStep={step}
       onStepChange={updateStep}
@@ -171,8 +280,8 @@ export default function AuftragAbschliessenPage() {
       error={error}
       onRetry={fetchAll}
       intro={{
-        description: 'Schließt einen offenen Auftrag ab, erfasst die Arbeitsdetails und erstellt direkt die zugehörige Rechnung.',
-        requirements: ['Abgeschlossener Auftrag', 'Nettobetrag für die Rechnung'],
+        description: tt('schliesst_einen_offenen_auftrag'),
+        requirements: [tt('abgeschlossener_auftrag'), tt('nettobetrag_fuer_rechnung')],
       }}
       answers={answers}
       draftKey="intent:auftrag-abschliessen"
@@ -186,15 +295,15 @@ export default function AuftragAbschliessenPage() {
             id: a.record_id,
             title: auftragTitle(a),
             subtitle: [
-              a.fields.eingangsdatum ? `Eingang: ${formatDate(a.fields.eingangsdatum)}` : '',
-              a.fields.fertigstellungsdatum ? `Fertig: ${formatDate(a.fields.fertigstellungsdatum)}` : '',
+              (a.fields.eingangsdatum ? tt('eingang', { p0: formatDate(a.fields.eingangsdatum) }) : tt('text_txt')),
+              (a.fields.fertigstellungsdatum ? tt('fertig_2', { p0: formatDate(a.fields.fertigstellungsdatum) }) : tt('text_txt')),
             ].filter(Boolean).join(' · '),
             status: a.fields.status
               ? { key: a.fields.status.key, label: a.fields.status.label }
               : undefined,
             stats: [
               {
-                label: 'Arbeitszeit',
+                label: tt('arbeitszeit'),
                 value: a.fields.arbeitszeit_stunden != null
                   ? `${a.fields.arbeitszeit_stunden} h`
                   : '—',
@@ -214,8 +323,8 @@ export default function AuftragAbschliessenPage() {
             }));
             updateStep(2);
           }}
-          searchPlaceholder="Auftrag suchen …"
-          emptyText="Keine offenen Aufträge gefunden"
+          searchPlaceholder={tt('auftrag_suchen')}
+          emptyText={tt('keine_offenen_auftraege_gefunden')}
           emptyIcon={<IconClipboardCheck size={32} className="text-muted-foreground" />}
         />
       )}
@@ -225,14 +334,14 @@ export default function AuftragAbschliessenPage() {
         <div className="rounded-[27px] bg-card shadow-lg p-6 sm:p-8 space-y-5">
           {!selectedAuftrag ? (
             <div className="space-y-3 text-center">
-              <p className="text-sm text-muted-foreground">Kein Auftrag ausgewählt.</p>
-              <Button variant="outline" onClick={() => updateStep(1)}>Zurück zu Schritt 1</Button>
+              <p className="text-sm text-muted-foreground">{tt('kein_auftrag_ausgewaehlt')}</p>
+              <Button variant="outline" onClick={() => updateStep(1)}>{tt('zurueck_zu_schritt_1')}</Button>
             </div>
           ) : (
             <>
               <div className="space-y-1">
                 <h2 className="text-lg font-semibold">
-                  Abschluss-Details für {selectedAuftrag.fields.auftragsnummer ?? 'Auftrag'}
+                  {tt('abschluss_details_fuer')} {selectedAuftrag.fields.auftragsnummer ?? tt('auftrag')}
                 </h2>
                 {selectedAuftrag.fields.arbeitsbeschreibung && (
                   <p className="text-sm text-muted-foreground line-clamp-2">
@@ -249,7 +358,7 @@ export default function AuftragAbschliessenPage() {
 
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Tatsächliche Arbeitszeit (Stunden)</label>
+                  <label className="text-sm font-medium">{tt('tatsaechliche_arbeitszeit_stunde')}</label>
                   <Input
                     type="number"
                     min="0"
@@ -261,28 +370,28 @@ export default function AuftragAbschliessenPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Verwendete Ersatzteile</label>
+                  <label className="text-sm font-medium">{tt('verwendete_ersatzteile')}</label>
                   <Textarea
                     value={state.ersatzteile}
                     onChange={e => setState(prev => ({ ...prev, ersatzteile: e.target.value }))}
-                    placeholder="Ölfilter, Luftfilter, …"
+                    placeholder={tt('oelfilter_luftfilter')}
                     rows={3}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Interne Notizen</label>
+                  <label className="text-sm font-medium">{tt('interne_notizen')}</label>
                   <Textarea
                     value={state.interneNotizen}
                     onChange={e => setState(prev => ({ ...prev, interneNotizen: e.target.value }))}
-                    placeholder="Nur intern sichtbar …"
+                    placeholder={tt('nur_intern_sichtbar')}
                     rows={2}
                   />
                 </div>
               </div>
 
               <Button className="w-full h-11" onClick={() => updateStep(3)}>
-                Weiter zu Schritt 3: Rechnung
+                {tt('weiter_zu_schritt_3_rechnung')}
               </Button>
             </>
           )}
@@ -294,25 +403,25 @@ export default function AuftragAbschliessenPage() {
         <div className="rounded-[27px] bg-card shadow-lg p-6 sm:p-8 space-y-5">
           {!selectedAuftrag ? (
             <div className="space-y-3 text-center">
-              <p className="text-sm text-muted-foreground">Kein Auftrag ausgewählt.</p>
-              <Button variant="outline" onClick={() => updateStep(1)}>Zurück zu Schritt 1</Button>
+              <p className="text-sm text-muted-foreground">{tt('kein_auftrag_ausgewaehlt')}</p>
+              <Button variant="outline" onClick={() => updateStep(1)}>{tt('zurueck_zu_schritt_1')}</Button>
             </div>
           ) : (
             <>
               <div className="space-y-1">
                 <h2 className="text-lg font-semibold">
-                  Rechnung für {selectedAuftrag.fields.auftragsnummer ?? 'Auftrag'}
+                  {tt('rechnung_fuer')} {selectedAuftrag.fields.auftragsnummer ?? tt('auftrag')}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  Rechnungsnummer <span className="font-medium text-foreground">{rechnungsnummer}</span>
-                  {' · '}Datum <span className="font-medium text-foreground">{formatDate(rechnungsdatum)}</span>
+                  {tt('rechnungsnummer')} <span className="font-medium text-foreground">{rechnungsnummer}</span>
+                  {' · '}{tt('datum')} <span className="font-medium text-foreground">{formatDate(rechnungsdatum)}</span>
                 </p>
               </div>
 
               <div className="space-y-4">
                 <div className="space-y-1">
                   <label className="text-sm font-medium">
-                    Nettobetrag (€) <span className="text-destructive">*</span>
+                    {tt('nettobetrag')} <span className="text-destructive">*</span>
                   </label>
                   <Input
                     type="number"
@@ -325,15 +434,15 @@ export default function AuftragAbschliessenPage() {
                   {betragNetto > 0 && (
                     <div className="rounded-xl bg-secondary px-3 py-2 text-sm space-y-0.5">
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Netto</span>
+                        <span className="text-muted-foreground">{tt('netto')}</span>
                         <span>{formatCurrency(betragNetto)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">MwSt. 19 %</span>
+                        <span className="text-muted-foreground">{tt('mwst_19')}</span>
                         <span>{formatCurrency(Math.round((betragBrutto - betragNetto) * 100) / 100)}</span>
                       </div>
                       <div className="flex justify-between font-medium border-t border-border pt-1 mt-1">
-                        <span>Brutto</span>
+                        <span>{tt('brutto')}</span>
                         <span>{formatCurrency(betragBrutto)}</span>
                       </div>
                     </div>
@@ -341,16 +450,16 @@ export default function AuftragAbschliessenPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Zahlungsart</label>
+                  <label className="text-sm font-medium">{tt('zahlungsart')}</label>
                   <Select
                     value={state.zahlungsartKey || 'none'}
                     onValueChange={v => setState(prev => ({ ...prev, zahlungsartKey: v === 'none' ? '' : v }))}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Zahlungsart wählen …" />
+                      <SelectValue placeholder={tt('zahlungsart_waehlen')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">Keine Angabe</SelectItem>
+                      <SelectItem value="none">{tt('keine_angabe')}</SelectItem>
                       {ZAHLUNGSART_OPTIONS.map(opt => (
                         <SelectItem key={opt.key} value={opt.key}>{opt.label}</SelectItem>
                       ))}
@@ -359,7 +468,7 @@ export default function AuftragAbschliessenPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Fälligkeitsdatum</label>
+                  <label className="text-sm font-medium">{tt('faelligkeitsdatum')}</label>
                   <Input
                     type="date"
                     value={state.faelligkeitsdatum}
@@ -368,11 +477,11 @@ export default function AuftragAbschliessenPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Notizen zur Rechnung</label>
+                  <label className="text-sm font-medium">{tt('notizen_zur_rechnung')}</label>
                   <Textarea
                     value={state.rechnungNotizen}
                     onChange={e => setState(prev => ({ ...prev, rechnungNotizen: e.target.value }))}
-                    placeholder="Zahlungshinweise, Rabatte, …"
+                    placeholder={tt('zahlungshinweise_rabatte')}
                     rows={2}
                   />
                 </div>
@@ -383,7 +492,7 @@ export default function AuftragAbschliessenPage() {
                 disabled={betragNetto <= 0}
                 onClick={() => updateStep(4)}
               >
-                Weiter zu Schritt 4: Prüfen
+                {tt('weiter_zu_schritt_4_pruefen')}
               </Button>
             </>
           )}
@@ -395,48 +504,48 @@ export default function AuftragAbschliessenPage() {
         <SummaryStep
           items={[
             {
-              label: 'Auftrag',
+              label: tt('auftrag'),
               value: selectedAuftrag
                 ? `${selectedAuftrag.fields.auftragsnummer ?? '—'} · ${selectedAuftrag.fields.status?.label ?? ''}`
                 : '—',
               step: 1,
             },
             {
-              label: 'Arbeitszeit',
+              label: tt('arbeitszeit'),
               value: state.arbeitszeitStunden ? `${state.arbeitszeitStunden} h` : '—',
               step: 2,
             },
             {
-              label: 'Ersatzteile',
+              label: tt('ersatzteile'),
               value: state.ersatzteile || '—',
               step: 2,
             },
             {
-              label: 'Rechnungsnummer',
+              label: tt('rechnungsnummer'),
               value: rechnungsnummer,
             },
             {
-              label: 'Nettobetrag',
+              label: tt('nettobetrag_2'),
               value: formatCurrency(betragNetto),
               step: 3,
             },
             {
-              label: 'Bruttobetrag (inkl. 19 % MwSt.)',
+              label: tt('bruttobetrag_inkl_19_mwst'),
               value: formatCurrency(betragBrutto),
             },
             {
-              label: 'Zahlungsart',
+              label: tt('zahlungsart'),
               value: ZAHLUNGSART_OPTIONS.find(o => o.key === state.zahlungsartKey)?.label ?? '—',
               step: 3,
             },
             {
-              label: 'Fälligkeitsdatum',
+              label: tt('faelligkeitsdatum'),
               value: state.faelligkeitsdatum ? formatDate(state.faelligkeitsdatum) : '—',
               step: 3,
             },
           ]}
           onEdit={updateStep}
-          whatHappensNext={`Der Auftrag wird als „Abgeschlossen" markiert und die Rechnung ${rechnungsnummer} mit dem Status „Offen" angelegt.`}
+          whatHappensNext={tt('der_auftrag_wird_als_abgeschloss', { p0: rechnungsnummer })}
           confirmLabel="Auftrag abschließen & Rechnung erstellen"
           onConfirm={async () => {
             if (await submit()) updateStep(5);
@@ -450,24 +559,24 @@ export default function AuftragAbschliessenPage() {
       {/* Step 5: Erfolg */}
       {step === 5 && result && (
         <SuccessStep
-          title={`Rechnung ${result.rechnungsnummer} erstellt`}
+          title={tt('rechnung_erstellt', { p0: result.rechnungsnummer })}
           details={[
-            `Auftrag ${result.auftragsnummer} als „Abgeschlossen" markiert`,
-            `Rechnung über ${formatCurrency(result.betragBrutto)} (brutto) angelegt`,
+            tt('auftrag_als_abgeschlossen_markie', { p0: result.auftragsnummer }),
+            tt('rechnung_ueber_brutto_angelegt', { p0: formatCurrency(result.betragBrutto) }),
             `Zahlungsstatus: Offen`,
           ]}
           actions={[
             {
-              label: 'Zahlungseingang erfassen',
+              label: tt('zahlungseingang_erfassen'),
               href: `#/intents/zahlungseingang?rechnungId=${result.rechnungId}`,
               icon: <IconFileInvoice size={18} />,
             },
             {
-              label: 'Weiteren Auftrag abschließen',
+              label: tt('weiteren_auftrag_abschliessen'),
               onClick: handleReset,
             },
             {
-              label: 'Zum Dashboard',
+              label: tt('zum_dashboard'),
               href: '#/',
             },
           ]}

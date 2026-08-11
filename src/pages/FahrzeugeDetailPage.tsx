@@ -14,6 +14,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
 import { formEnhancements } from '@/config/form-enhancements/Fahrzeuge';
 import { evalComputed } from '@/config/form-enhancements/types';
+import { t, appLabel, fieldLabel, localeTag, CURRENCY } from '@/i18n';
 
 export default function FahrzeugeDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -67,11 +68,11 @@ export default function FahrzeugeDetailPage() {
   if (!record) {
     return (
       <RecordViewEmpty
-        title="Eintrag nicht gefunden"
+        title={t('not_found')}
         action={
           <Button variant="ghost" onClick={() => navigate('/fahrzeuge')}>
             <IconArrowLeft className="h-4 w-4 mr-1.5" />
-            Zurück
+            {t('back')}
           </Button>
         }
       />
@@ -82,10 +83,10 @@ export default function FahrzeugeDetailPage() {
     <RecordView
       onBack={() => navigate('/fahrzeuge')}
       onEdit={() => setEditing(true)}
-      backLabel="Zurück"
-      editLabel="Bearbeiten"
+      backLabel={t('back')}
+      editLabel={t('edit_button')}
     >
-      <RecordHeader title={record.fields.kennzeichen ?? 'Fahrzeuge'} />
+      <RecordHeader title={record.fields.kennzeichen ?? appLabel('fahrzeuge')} />
 
       {(() => {
         const lookupLists: Record<string, unknown> = {
@@ -93,8 +94,8 @@ export default function FahrzeugeDetailPage() {
         };
         const fmtComputed = (k: string, n: number) =>
           /(?:kosten|preis|betrag|gesamt|netto|brutto|summe|mwst|rabatt|anzahlung|umsatz|saldo)/i.test(k)
-            ? n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            : n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+            ? n.toLocaleString(localeTag(), { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
         const computedFacts = Object.entries(formEnhancements.computed)
           .map(([key, formula]) => {
             const v = evalComputed(formula, record!.fields as Record<string, unknown>, { lookupLists });
@@ -106,15 +107,15 @@ export default function FahrzeugeDetailPage() {
         return computedFacts.length > 0 ? <RecordKeyFacts items={computedFacts} /> : null;
       })()}
 
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Kennzeichen" value={record.fields.kennzeichen} format="text" />
-        <RecordField label="Marke" value={record.fields.marke} format="text" />
-        <RecordField label="Modell" value={record.fields.modell} format="text" />
-        <RecordField label="Baujahr" value={record.fields.baujahr} format="text" />
-        <RecordField label="Fahrgestellnummer (FIN)" value={record.fields.fahrgestellnummer} format="text" />
-        <RecordField label="Kilometerstand (km)" value={record.fields.kilometerstand} format="text" />
-        <RecordField label="Kraftstoffart" value={record.fields.kraftstoffart} format="pill" />
-        <RecordField label="Kunde" value={getKundenDisplayName(record.fields.kunde)} format="text" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('fahrzeuge', 'kennzeichen')} value={record.fields.kennzeichen} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'marke')} value={record.fields.marke} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'modell')} value={record.fields.modell} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'baujahr')} value={record.fields.baujahr} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'fahrgestellnummer')} value={record.fields.fahrgestellnummer} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'kilometerstand')} value={record.fields.kilometerstand} format="text" />
+        <RecordField label={fieldLabel('fahrzeuge', 'kraftstoffart')} value={record.fields.kraftstoffart} format="pill" />
+        <RecordField label={fieldLabel('fahrzeuge', 'kunde')} value={getKundenDisplayName(record.fields.kunde)} format="text" />
       </RecordSection>
 
       <RecordAttachments appId={APP_IDS.FAHRZEUGE} recordId={record.record_id} />
@@ -122,7 +123,7 @@ export default function FahrzeugeDetailPage() {
       <div className="flex justify-end pt-2">
         <Button variant="ghost" onClick={() => setDeleteOpen(true)} className="text-destructive hover:text-destructive">
           <IconTrash className="h-4 w-4 mr-1.5" />
-          Löschen
+          {t('delete')}
         </Button>
       </div>
 
@@ -141,8 +142,8 @@ export default function FahrzeugeDetailPage() {
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
         onConfirm={handleDelete}
-        title="Fahrzeuge löschen"
-        description="Soll dieser Eintrag wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden."
+        title={t('delete_entity', { entity: appLabel('fahrzeuge') })}
+        description={t('confirm_delete_desc')}
       />
     </RecordView>
   );

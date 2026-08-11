@@ -15,6 +15,7 @@ import { FahrzeugeDialog } from '@/components/dialogs/FahrzeugeDialog';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { PageShell } from '@/components/PageShell';
 import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
+import { t, appLabel, fieldLabel, lookupLabel } from '@/i18n';
 
 export default function FahrzeugePage() {
   const navigate = useNavigate();
@@ -112,18 +113,18 @@ export default function FahrzeugePage() {
 
   return (
     <PageShell
-      title="Fahrzeuge"
-      subtitle={`${records.length} Fahrzeuge im System`}
+      title={appLabel('fahrzeuge')}
+      subtitle={`${records.length} ${t('in_system', { entity: appLabel('fahrzeuge') })}`}
       action={
         <Button onClick={() => setDialogOpen(true)} className="shrink-0 rounded-full shadow-sm">
-          <IconPlus className="h-4 w-4 mr-2" /> Hinzufügen
+          <IconPlus className="h-4 w-4 mr-2" /> {t('add')}
         </Button>
       }
     >
       <div className="relative w-full max-w-sm">
         <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Fahrzeuge suchen..."
+          placeholder={t('search_entity', { entity: appLabel('fahrzeuge') })}
           value={search}
           onChange={e => setSearch(e.target.value)}
           className="pl-9"
@@ -135,53 +136,53 @@ export default function FahrzeugePage() {
             <TableRow className="border-b border-input">
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('kennzeichen')}>
                 <span className="inline-flex items-center gap-1">
-                  Kennzeichen
+                  {fieldLabel('fahrzeuge', 'kennzeichen')}
                   {sortKey === 'kennzeichen' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('marke')}>
                 <span className="inline-flex items-center gap-1">
-                  Marke
+                  {fieldLabel('fahrzeuge', 'marke')}
                   {sortKey === 'marke' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('modell')}>
                 <span className="inline-flex items-center gap-1">
-                  Modell
+                  {fieldLabel('fahrzeuge', 'modell')}
                   {sortKey === 'modell' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('baujahr')}>
                 <span className="inline-flex items-center gap-1">
-                  Baujahr
+                  {fieldLabel('fahrzeuge', 'baujahr')}
                   {sortKey === 'baujahr' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('fahrgestellnummer')}>
                 <span className="inline-flex items-center gap-1">
-                  Fahrgestellnummer (FIN)
+                  {fieldLabel('fahrzeuge', 'fahrgestellnummer')}
                   {sortKey === 'fahrgestellnummer' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('kilometerstand')}>
                 <span className="inline-flex items-center gap-1">
-                  Kilometerstand (km)
+                  {fieldLabel('fahrzeuge', 'kilometerstand')}
                   {sortKey === 'kilometerstand' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('kraftstoffart')}>
                 <span className="inline-flex items-center gap-1">
-                  Kraftstoffart
+                  {fieldLabel('fahrzeuge', 'kraftstoffart')}
                   {sortKey === 'kraftstoffart' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
               <TableHead className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort('kunde')}>
                 <span className="inline-flex items-center gap-1">
-                  Kunde
+                  {fieldLabel('fahrzeuge', 'kunde')}
                   {sortKey === 'kunde' ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
                 </span>
               </TableHead>
-              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">Aktionen</TableHead>
+              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">{t('actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -193,7 +194,7 @@ export default function FahrzeugePage() {
                 <TableCell>{record.fields.baujahr ?? '—'}</TableCell>
                 <TableCell>{record.fields.fahrgestellnummer ?? '—'}</TableCell>
                 <TableCell>{record.fields.kilometerstand ?? '—'}</TableCell>
-                <TableCell><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{record.fields.kraftstoffart?.label ?? '—'}</span></TableCell>
+                <TableCell><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{lookupLabel('fahrzeuge', 'kraftstoffart', record.fields.kraftstoffart?.key) ?? record.fields.kraftstoffart?.label ?? '—'}</span></TableCell>
                 <TableCell><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{getKundenDisplayName(record.fields.kunde)}</span></TableCell>
                 <TableCell>
                   <div className="flex gap-1">
@@ -210,7 +211,7 @@ export default function FahrzeugePage() {
             {filtered.length === 0 && (
               <TableRow>
                 <TableCell colSpan={9} className="text-center py-16 text-muted-foreground">
-                  {search ? 'Keine Ergebnisse gefunden.' : 'Noch keine Fahrzeuge. Jetzt hinzufügen!'}
+                  {search ? t('no_results') : t('no_data_yet', { entity: appLabel('fahrzeuge') })}
                 </TableCell>
               </TableRow>
             )}
@@ -233,8 +234,8 @@ export default function FahrzeugePage() {
         open={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleDelete}
-        title="Fahrzeuge löschen"
-        description="Soll dieser Eintrag wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden."
+        title={t('delete_entity', { entity: appLabel('fahrzeuge') })}
+        description={t('confirm_delete_desc')}
       />
 
     </PageShell>

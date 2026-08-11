@@ -4,6 +4,7 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 
 export interface RechnungenDetailsProps {
   /** Der Record — enriched oder roh; alle Felder werden hier gerendert. */
@@ -22,21 +23,21 @@ export function RechnungenDetails({
   const auftragTarget = auftraegeList.find(r => r.record_id === extractRecordId(record.fields.auftrag));
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Rechnungsnummer" value={record.fields.rechnungsnummer} format="text" />
-        <RecordField label="Rechnungsdatum" value={record.fields.rechnungsdatum} format="date" />
-        <RecordField label="Betrag netto (€)" value={record.fields.betrag_netto} format="text" />
-        <RecordField label="Betrag brutto (€)" value={record.fields.betrag_brutto} format="text" />
-        <RecordField label="Zahlungsstatus" value={record.fields.zahlungsstatus} format="pill" />
-        <RecordField label="Zahlungsart" value={record.fields.zahlungsart} format="pill" />
-        <RecordField label="Fälligkeitsdatum" value={record.fields.faelligkeitsdatum} format="date" />
-        <RecordField label="Notizen" value={record.fields.notizen} format="longtext" className="md:col-span-2" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('rechnungen', 'rechnungsnummer')} value={record.fields.rechnungsnummer} format="text" />
+        <RecordField label={fieldLabel('rechnungen', 'rechnungsdatum')} value={record.fields.rechnungsdatum} format="date" />
+        <RecordField label={fieldLabel('rechnungen', 'betrag_netto')} value={record.fields.betrag_netto} format="text" />
+        <RecordField label={fieldLabel('rechnungen', 'betrag_brutto')} value={record.fields.betrag_brutto} format="text" />
+        <RecordField label={fieldLabel('rechnungen', 'zahlungsstatus')} value={record.fields.zahlungsstatus} format="pill" />
+        <RecordField label={fieldLabel('rechnungen', 'zahlungsart')} value={record.fields.zahlungsart} format="pill" />
+        <RecordField label={fieldLabel('rechnungen', 'faelligkeitsdatum')} value={record.fields.faelligkeitsdatum} format="date" />
+        <RecordField label={fieldLabel('rechnungen', 'notizen')} value={record.fields.notizen} format="longtext" className="md:col-span-2" />
       </RecordSection>
 
       {/* N:1 — verknüpfte Records: IMMER klickbar, nie eine Text-Sackgasse. */}
-      <RecordSection title="Verknüpft" cols={1}>
+      <RecordSection title={t('relations')} cols={1}>
         <RecordRelation
-          label="Auftrag"
+          label={fieldLabel('rechnungen', 'auftrag')}
           name={auftragTarget?.fields.auftragsnummer ?? '—'}
           meta={undefined}
           onClick={auftragTarget && onOpenAuftraege ? () => onOpenAuftraege!(auftragTarget!) : undefined}

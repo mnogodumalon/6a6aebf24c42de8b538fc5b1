@@ -14,6 +14,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
 import { formEnhancements } from '@/config/form-enhancements/Kunden';
 import { evalComputed } from '@/config/form-enhancements/types';
+import { t, appLabel, fieldLabel, localeTag, CURRENCY } from '@/i18n';
 
 export default function KundenDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -56,11 +57,11 @@ export default function KundenDetailPage() {
   if (!record) {
     return (
       <RecordViewEmpty
-        title="Eintrag nicht gefunden"
+        title={t('not_found')}
         action={
           <Button variant="ghost" onClick={() => navigate('/kunden')}>
             <IconArrowLeft className="h-4 w-4 mr-1.5" />
-            Zurück
+            {t('back')}
           </Button>
         }
       />
@@ -71,18 +72,18 @@ export default function KundenDetailPage() {
     <RecordView
       onBack={() => navigate('/kunden')}
       onEdit={() => setEditing(true)}
-      backLabel="Zurück"
-      editLabel="Bearbeiten"
+      backLabel={t('back')}
+      editLabel={t('edit_button')}
     >
-      <RecordHeader title={record.fields.nachname ?? 'Kunden'} />
+      <RecordHeader title={record.fields.nachname ?? appLabel('kunden')} />
 
       {(() => {
         const lookupLists: Record<string, unknown> = {
         };
         const fmtComputed = (k: string, n: number) =>
           /(?:kosten|preis|betrag|gesamt|netto|brutto|summe|mwst|rabatt|anzahlung|umsatz|saldo)/i.test(k)
-            ? n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            : n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+            ? n.toLocaleString(localeTag(), { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
         const computedFacts = Object.entries(formEnhancements.computed)
           .map(([key, formula]) => {
             const v = evalComputed(formula, record!.fields as Record<string, unknown>, { lookupLists });
@@ -94,16 +95,16 @@ export default function KundenDetailPage() {
         return computedFacts.length > 0 ? <RecordKeyFacts items={computedFacts} /> : null;
       })()}
 
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Nachname" value={record.fields.nachname} format="text" />
-        <RecordField label="Telefonnummer" value={record.fields.telefon} format="text" />
-        <RecordField label="E-Mail-Adresse" value={record.fields.email} format="email" />
-        <RecordField label="Straße" value={record.fields.strasse} format="text" />
-        <RecordField label="Hausnummer" value={record.fields.hausnummer} format="text" />
-        <RecordField label="Postleitzahl" value={record.fields.postleitzahl} format="text" />
-        <RecordField label="Ort" value={record.fields.ort} format="text" />
-        <RecordField label="Notizen" value={record.fields.notizen} format="longtext" className="md:col-span-2" />
-        <RecordField label="Vorname" value={record.fields.vorname} format="text" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('kunden', 'nachname')} value={record.fields.nachname} format="text" />
+        <RecordField label={fieldLabel('kunden', 'telefon')} value={record.fields.telefon} format="text" />
+        <RecordField label={fieldLabel('kunden', 'email')} value={record.fields.email} format="email" />
+        <RecordField label={fieldLabel('kunden', 'strasse')} value={record.fields.strasse} format="text" />
+        <RecordField label={fieldLabel('kunden', 'hausnummer')} value={record.fields.hausnummer} format="text" />
+        <RecordField label={fieldLabel('kunden', 'postleitzahl')} value={record.fields.postleitzahl} format="text" />
+        <RecordField label={fieldLabel('kunden', 'ort')} value={record.fields.ort} format="text" />
+        <RecordField label={fieldLabel('kunden', 'notizen')} value={record.fields.notizen} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('kunden', 'vorname')} value={record.fields.vorname} format="text" />
       </RecordSection>
 
       <RecordAttachments appId={APP_IDS.KUNDEN} recordId={record.record_id} />
@@ -111,7 +112,7 @@ export default function KundenDetailPage() {
       <div className="flex justify-end pt-2">
         <Button variant="ghost" onClick={() => setDeleteOpen(true)} className="text-destructive hover:text-destructive">
           <IconTrash className="h-4 w-4 mr-1.5" />
-          Löschen
+          {t('delete')}
         </Button>
       </div>
 
@@ -129,8 +130,8 @@ export default function KundenDetailPage() {
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
         onConfirm={handleDelete}
-        title="Kunden löschen"
-        description="Soll dieser Eintrag wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden."
+        title={t('delete_entity', { entity: appLabel('kunden') })}
+        description={t('confirm_delete_desc')}
       />
     </RecordView>
   );

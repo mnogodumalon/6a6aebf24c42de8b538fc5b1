@@ -10,12 +10,12 @@ import { APP_IDS } from '@/types/app';
 import { AttachmentsSection } from '@/components/AttachmentsSection';
 import { Badge } from '@/components/ui/badge';
 import { IconPencil } from '@tabler/icons-react';
+import { t, appLabel, fieldLabel, lookupLabel, dateFnsLocale, dateFormat } from '@/i18n';
 import { format, parseISO } from 'date-fns';
-import { de } from 'date-fns/locale';
 
 function formatDate(d?: string) {
   if (!d) return '—';
-  try { return format(parseISO(d), 'dd.MM.yyyy', { locale: de }); } catch { return d; }
+  try { return format(parseISO(d), dateFormat(), { locale: dateFnsLocale() }); } catch { return d; }
 }
 
 interface AuftraegeViewDialogProps {
@@ -53,54 +53,54 @@ export function AuftraegeViewDialog({ open, onClose, record, onEdit, kundenList,
     <Dialog open={open} onOpenChange={v => !v && onClose()}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Aufträge anzeigen</DialogTitle>
+          <DialogTitle>{t('view_entity', { entity: appLabel('auftraege') })}</DialogTitle>
         </DialogHeader>
         <div className="flex justify-end">
           <Button size="sm" onClick={() => { onClose(); onEdit(record); }}>
             <IconPencil className="h-3.5 w-3.5 mr-1.5" />
-            Bearbeiten
+            {t('edit_button')}
           </Button>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Auftragsnummer</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'auftragsnummer')}</Label>
             <p className="text-sm">{record.fields.auftragsnummer ?? '—'}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Eingangsdatum</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'eingangsdatum')}</Label>
             <p className="text-sm">{formatDate(record.fields.eingangsdatum)}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Geplantes Fertigstellungsdatum</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'fertigstellungsdatum')}</Label>
             <p className="text-sm">{formatDate(record.fields.fertigstellungsdatum)}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Status</Label>
-            <Badge variant="secondary">{record.fields.status?.label ?? '—'}</Badge>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'status')}</Label>
+            <Badge variant="secondary">{lookupLabel('auftraege', 'status', record.fields.status?.key) ?? record.fields.status?.label ?? '—'}</Badge>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Arbeitsbeschreibung</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'arbeitsbeschreibung')}</Label>
             <p className="text-sm whitespace-pre-wrap">{record.fields.arbeitsbeschreibung ?? '—'}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Ersatzteile / Material</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'ersatzteile')}</Label>
             <p className="text-sm whitespace-pre-wrap">{record.fields.ersatzteile ?? '—'}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Arbeitszeit (Stunden)</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'arbeitszeit_stunden')}</Label>
             <p className="text-sm">{record.fields.arbeitszeit_stunden ?? '—'}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Kunde</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'kunde')}</Label>
             <p className="text-sm">{getKundenDisplayName(record.fields.kunde)}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Fahrzeug</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'fahrzeug')}</Label>
             <p className="text-sm">{getFahrzeugeDisplayName(record.fields.fahrzeug)}</p>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Zuständige Mitarbeiter</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'mitarbeiter')}</Label>
             {Array.isArray(record.fields.mitarbeiter) && record.fields.mitarbeiter.length > 0 ? (
               <div className="flex flex-wrap gap-1">
                 {record.fields.mitarbeiter.map((url: any, i: number) => (
@@ -110,7 +110,7 @@ export function AuftraegeViewDialog({ open, onClose, record, onEdit, kundenList,
             ) : <p className="text-sm">—</p>}
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Interne Notizen</Label>
+            <Label className="text-xs text-muted-foreground">{fieldLabel('auftraege', 'interne_notizen')}</Label>
             <p className="text-sm whitespace-pre-wrap">{record.fields.interne_notizen ?? '—'}</p>
           </div>
           <div className="pt-2 border-t border-border">

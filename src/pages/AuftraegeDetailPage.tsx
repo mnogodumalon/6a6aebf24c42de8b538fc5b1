@@ -14,6 +14,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
 import { formEnhancements } from '@/config/form-enhancements/Auftraege';
 import { evalComputed } from '@/config/form-enhancements/types';
+import { t, appLabel, fieldLabel, localeTag, CURRENCY } from '@/i18n';
 
 export default function AuftraegeDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -85,11 +86,11 @@ export default function AuftraegeDetailPage() {
   if (!record) {
     return (
       <RecordViewEmpty
-        title="Eintrag nicht gefunden"
+        title={t('not_found')}
         action={
           <Button variant="ghost" onClick={() => navigate('/auftraege')}>
             <IconArrowLeft className="h-4 w-4 mr-1.5" />
-            Zurück
+            {t('back')}
           </Button>
         }
       />
@@ -100,10 +101,10 @@ export default function AuftraegeDetailPage() {
     <RecordView
       onBack={() => navigate('/auftraege')}
       onEdit={() => setEditing(true)}
-      backLabel="Zurück"
-      editLabel="Bearbeiten"
+      backLabel={t('back')}
+      editLabel={t('edit_button')}
     >
-      <RecordHeader title={record.fields.auftragsnummer ?? 'Aufträge'} />
+      <RecordHeader title={record.fields.auftragsnummer ?? appLabel('auftraege')} />
 
       {(() => {
         const lookupLists: Record<string, unknown> = {
@@ -113,8 +114,8 @@ export default function AuftraegeDetailPage() {
         };
         const fmtComputed = (k: string, n: number) =>
           /(?:kosten|preis|betrag|gesamt|netto|brutto|summe|mwst|rabatt|anzahlung|umsatz|saldo)/i.test(k)
-            ? n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            : n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+            ? n.toLocaleString(localeTag(), { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
         const computedFacts = Object.entries(formEnhancements.computed)
           .map(([key, formula]) => {
             const v = evalComputed(formula, record!.fields as Record<string, unknown>, { lookupLists });
@@ -126,18 +127,18 @@ export default function AuftraegeDetailPage() {
         return computedFacts.length > 0 ? <RecordKeyFacts items={computedFacts} /> : null;
       })()}
 
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Auftragsnummer" value={record.fields.auftragsnummer} format="text" />
-        <RecordField label="Eingangsdatum" value={record.fields.eingangsdatum} format="date" />
-        <RecordField label="Geplantes Fertigstellungsdatum" value={record.fields.fertigstellungsdatum} format="date" />
-        <RecordField label="Status" value={record.fields.status} format="pill" />
-        <RecordField label="Arbeitsbeschreibung" value={record.fields.arbeitsbeschreibung} format="longtext" className="md:col-span-2" />
-        <RecordField label="Ersatzteile / Material" value={record.fields.ersatzteile} format="longtext" className="md:col-span-2" />
-        <RecordField label="Arbeitszeit (Stunden)" value={record.fields.arbeitszeit_stunden} format="text" />
-        <RecordField label="Kunde" value={getKundenDisplayName(record.fields.kunde)} format="text" />
-        <RecordField label="Fahrzeug" value={getFahrzeugeDisplayName(record.fields.fahrzeug)} format="text" />
-        <RecordField label="Zuständige Mitarbeiter" value={Array.isArray(record.fields.mitarbeiter) ? record.fields.mitarbeiter.map((u: unknown) => getMitarbeiterDisplayName(u)).join(', ') : null} format="text" />
-        <RecordField label="Interne Notizen" value={record.fields.interne_notizen} format="longtext" className="md:col-span-2" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('auftraege', 'auftragsnummer')} value={record.fields.auftragsnummer} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'eingangsdatum')} value={record.fields.eingangsdatum} format="date" />
+        <RecordField label={fieldLabel('auftraege', 'fertigstellungsdatum')} value={record.fields.fertigstellungsdatum} format="date" />
+        <RecordField label={fieldLabel('auftraege', 'status')} value={record.fields.status} format="pill" />
+        <RecordField label={fieldLabel('auftraege', 'arbeitsbeschreibung')} value={record.fields.arbeitsbeschreibung} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('auftraege', 'ersatzteile')} value={record.fields.ersatzteile} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('auftraege', 'arbeitszeit_stunden')} value={record.fields.arbeitszeit_stunden} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'kunde')} value={getKundenDisplayName(record.fields.kunde)} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'fahrzeug')} value={getFahrzeugeDisplayName(record.fields.fahrzeug)} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'mitarbeiter')} value={Array.isArray(record.fields.mitarbeiter) ? record.fields.mitarbeiter.map((u: unknown) => getMitarbeiterDisplayName(u)).join(', ') : null} format="text" />
+        <RecordField label={fieldLabel('auftraege', 'interne_notizen')} value={record.fields.interne_notizen} format="longtext" className="md:col-span-2" />
       </RecordSection>
 
       <RecordAttachments appId={APP_IDS.AUFTRAEGE} recordId={record.record_id} />
@@ -145,7 +146,7 @@ export default function AuftraegeDetailPage() {
       <div className="flex justify-end pt-2">
         <Button variant="ghost" onClick={() => setDeleteOpen(true)} className="text-destructive hover:text-destructive">
           <IconTrash className="h-4 w-4 mr-1.5" />
-          Löschen
+          {t('delete')}
         </Button>
       </div>
 
@@ -166,8 +167,8 @@ export default function AuftraegeDetailPage() {
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
         onConfirm={handleDelete}
-        title="Aufträge löschen"
-        description="Soll dieser Eintrag wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden."
+        title={t('delete_entity', { entity: appLabel('auftraege') })}
+        description={t('confirm_delete_desc')}
       />
     </RecordView>
   );

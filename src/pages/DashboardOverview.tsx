@@ -37,6 +37,75 @@ import {
   IconCoin,
 } from '@tabler/icons-react';
 
+import { makeT } from '@/i18n';
+
+const tt = makeT({
+  de: {
+    auftrag: 'Auftrag {p0} → {p1}',
+    bezahlt: 'Bezahlt',
+    rechnung_als_bezahlt_markiert: 'Rechnung {p0} als bezahlt markiert',
+    ohne_nummer: 'Ohne Nummer',
+    heute_faellig: 'Heute fällig: {p0}.',
+    offene_auftraege_in_der_werkstat: '{p0} offene Aufträge in der Werkstatt.',
+    keine_offenen_auftraege_alles_er: 'Keine offenen Aufträge – alles erledigt!',
+    werkstatt: 'Werkstatt',
+    neuer_auftrag: 'Neuer Auftrag',
+    als_bezahlt_markieren: 'Als bezahlt markieren',
+    ist_ueberfaellig: 'ist überfällig',
+    sind_ueberfaellig: 'sind überfällig',
+    faellig_war: '— fällig war',
+    offen: 'Offen',
+    in_bearbeitung: 'In Bearbeitung',
+    warten_auf_teile: 'Warten auf Teile',
+    offene_rechnungen: 'Offene Rechnungen',
+    status: 'Status → {p0}',
+    heute_faellig_ueberfaellig: 'Heute fällig & überfällig',
+    ueberfaellig: 'Überfällig',
+    heute_faellig_2: 'Heute fällig',
+    weiterschalten: '→ Weiterschalten',
+    keine_auftraege_faellig_alles_im: 'Keine Aufträge fällig — alles im Zeitplan.',
+    alle_rechnungen_bezahlt_super: 'Alle Rechnungen bezahlt — super!',
+    neue_rechnung: 'Neue Rechnung',
+    auftrag_2: 'Auftrag',
+    kunde: 'Kunde',
+    fahrzeug: 'Fahrzeug',
+    mitarbeiter: 'Mitarbeiter',
+    rechnung: 'Rechnung',
+  },
+  en: {
+    auftrag: 'Auftrag {p0} → {p1}',
+    bezahlt: 'Bezahlt',
+    rechnung_als_bezahlt_markiert: 'Rechnung {p0} als bezahlt markiert',
+    ohne_nummer: 'Ohne Nummer',
+    heute_faellig: 'Heute fällig: {p0}.',
+    offene_auftraege_in_der_werkstat: '{p0} offene Aufträge in der Werkstatt.',
+    keine_offenen_auftraege_alles_er: 'Keine offenen Aufträge – alles erledigt!',
+    werkstatt: 'Werkstatt',
+    neuer_auftrag: 'Neuer Auftrag',
+    als_bezahlt_markieren: 'Als bezahlt markieren',
+    ist_ueberfaellig: 'ist überfällig',
+    sind_ueberfaellig: 'sind überfällig',
+    faellig_war: '— fällig war',
+    offen: 'Offen',
+    in_bearbeitung: 'In Bearbeitung',
+    warten_auf_teile: 'Warten auf Teile',
+    offene_rechnungen: 'Offene Rechnungen',
+    status: 'Status → {p0}',
+    heute_faellig_ueberfaellig: 'Heute fällig & überfällig',
+    ueberfaellig: 'Überfällig',
+    heute_faellig_2: 'Heute fällig',
+    weiterschalten: '→ Weiterschalten',
+    keine_auftraege_faellig_alles_im: 'Keine Aufträge fällig — alles im Zeitplan.',
+    alle_rechnungen_bezahlt_super: 'Alle Rechnungen bezahlt — super!',
+    neue_rechnung: 'Neue Rechnung',
+    auftrag_2: 'Auftrag',
+    kunde: 'Kunde',
+    fahrzeug: 'Fahrzeug',
+    mitarbeiter: 'Mitarbeiter',
+    rechnung: 'Rechnung',
+  },
+});
+
 // ─── Overlay type union ───────────────────────────────────────────────────
 type OverlayItem =
   | { type: 'auftrag'; id: string }
@@ -46,11 +115,6 @@ type OverlayItem =
   | { type: 'rechnung'; id: string };
 
 // ─── Kanban columns from schema ───────────────────────────────────────────
-const KANBAN_COLUMNS: KanbanColumn[] = (LOOKUP_OPTIONS['auftraege']?.['status'] ?? []).map(o => ({
-  key: o.key,
-  label: o.label,
-}));
-
 function toneForStatus(status: string | undefined): KanbanTone {
   if (status === 'abgeschlossen') return 'success';
   if (status === 'in_bearbeitung') return 'primary';
@@ -60,6 +124,11 @@ function toneForStatus(status: string | undefined): KanbanTone {
 }
 
 export default function DashboardOverview() {
+  const KANBAN_COLUMNS: KanbanColumn[] = (LOOKUP_OPTIONS['auftraege']?.['status'] ?? []).map(o => ({
+  key: o.key,
+  label: o.label,
+}));
+
   const {
     kunden, setKunden, fahrzeuge, setFahrzeuge, mitarbeiter, auftraege, setAuftraege,
     rechnungen, setRechnungen,
@@ -118,7 +187,7 @@ export default function DashboardOverview() {
       )
     );
     void LivingAppsService.updateAuftraegeEntry(auftrag.record_id, { status: next }).catch(() => fetchAll());
-    undoToast(`Auftrag ${auftrag.fields.auftragsnummer ?? ''} → ${label}`, () => {
+    undoToast(tt('auftrag', { p0: auftrag.fields.auftragsnummer ?? '', p1: label }), () => {
       setAuftraege(prev2 =>
         prev2.map(a =>
           a.record_id === auftrag.record_id
@@ -135,12 +204,12 @@ export default function DashboardOverview() {
     setRechnungen(prev2 =>
       prev2.map(r =>
         r.record_id === rechnung.record_id
-          ? { ...r, fields: { ...r.fields, zahlungsstatus: { key: 'bezahlt', label: 'Bezahlt' } } }
+          ? { ...r, fields: { ...r.fields, zahlungsstatus: { key: 'bezahlt', label: tt('bezahlt') } } }
           : r
       )
     );
     void LivingAppsService.updateRechnungenEntry(rechnung.record_id, { zahlungsstatus: 'bezahlt' }).catch(() => fetchAll());
-    undoToast(`Rechnung ${rechnung.fields.rechnungsnummer ?? ''} als bezahlt markiert`, () => {
+    undoToast(tt('rechnung_als_bezahlt_markiert', { p0: rechnung.fields.rechnungsnummer ?? '' }), () => {
       setRechnungen(prev2 =>
         prev2.map(r =>
           r.record_id === rechnung.record_id
@@ -158,7 +227,7 @@ export default function DashboardOverview() {
     return {
       id: `auftrag:${a.record_id}`,
       column: status,
-      title: a.fields.auftragsnummer ?? 'Ohne Nummer',
+      title: a.fields.auftragsnummer ?? tt('ohne_nummer'),
       subtitle: `${a.kundeName}${a.fahrzeugName ? ' · ' + a.fahrzeugName : ''}`,
       tone: toneForStatus(status),
     };
@@ -202,10 +271,8 @@ export default function DashboardOverview() {
     ? namen(heuteFaelligeAuftraege.map(a => a.kundeName || a.fields.auftragsnummer || ''))
     : null;
   const contextLine = heutigeNamen
-    ? `Heute fällig: ${heutigeNamen}.`
-    : offeneAuftraege.length > 0
-      ? `${offeneAuftraege.length} offene Aufträge in der Werkstatt.`
-      : 'Keine offenen Aufträge – alles erledigt!';
+    ? tt('heute_faellig', { p0: heutigeNamen })
+    : (offeneAuftraege.length > 0 ? tt('offene_auftraege_in_der_werkstat', { p0: offeneAuftraege.length }) : tt('keine_offenen_auftraege_alles_er'));
 
   // Helper: find record by id from any entity map
   const findAuftrag = (id: string) => auftraege.find(a => a.record_id === id);
@@ -219,7 +286,7 @@ export default function DashboardOverview() {
       <div className="mb-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{gruss(clock)} Werkstatt</h1>
+            <h1 className="text-2xl font-bold text-foreground">{gruss(clock)} {tt('werkstatt')}</h1>
             <p className="text-muted-foreground mt-1">{contextLine}</p>
           </div>
           <button
@@ -227,7 +294,7 @@ export default function DashboardOverview() {
             className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors shrink-0"
           >
             <IconPlus size={16} className="shrink-0" />
-            Neuer Auftrag
+            {tt('neuer_auftrag')}
           </button>
         </div>
       </div>
@@ -238,34 +305,34 @@ export default function DashboardOverview() {
           <HeroBanner
             icon={<IconAlertCircle size={18} />}
             action={{
-              label: 'Als bezahlt markieren',
+              label: tt('als_bezahlt_markieren'),
               onClick: () => markRechnungBezahlt(ueberfaelligeRechnungen[0]),
             }}
           >
             <b>{namen(ueberfaelligeRechnungen.map(r => r.fields.rechnungsnummer ?? ''))}</b>
-            {' '}{ueberfaelligeRechnungen.length === 1 ? 'ist überfällig' : 'sind überfällig'}
-            {' '}— fällig war {formatDate(ueberfaelligeRechnungen[0].fields.faelligkeitsdatum)}.
+            {' '}{(ueberfaelligeRechnungen.length === 1 ? tt('ist_ueberfaellig') : tt('sind_ueberfaellig'))}
+            {' '}{tt('faellig_war')} {formatDate(ueberfaelligeRechnungen[0].fields.faelligkeitsdatum)}.
           </HeroBanner>
         )}
         kpis={
           <StatStrip>
             <StatStripItem
-              title="Offen"
+              title={tt('offen')}
               value={offeneAuftraege.filter(a => lookupKey(a.fields.status) === 'offen').length}
               icon={<IconPlus size={16} className="shrink-0" />}
             />
             <StatStripItem
-              title="In Bearbeitung"
+              title={tt('in_bearbeitung')}
               value={offeneAuftraege.filter(a => lookupKey(a.fields.status) === 'in_bearbeitung').length}
               tone="primary"
             />
             <StatStripItem
-              title="Warten auf Teile"
+              title={tt('warten_auf_teile')}
               value={offeneAuftraege.filter(a => lookupKey(a.fields.status) === 'warten_auf_teile').length}
               tone={offeneAuftraege.filter(a => lookupKey(a.fields.status) === 'warten_auf_teile').length > 0 ? 'warning' : 'default'}
             />
             <StatStripItem
-              title="Offene Rechnungen"
+              title={tt('offene_rechnungen')}
               value={formatCurrency(offenerUmsatz)}
               icon={<IconCoin size={16} className="shrink-0" />}
               tone={ueberfaelligeRechnungen.length > 0 ? 'destructive' : 'default'}
@@ -296,7 +363,7 @@ export default function DashboardOverview() {
               );
               try {
                 await LivingAppsService.updateAuftraegeEntry(id, { status: newColumn });
-                undoToast(`Status → ${label}`, () => {
+                undoToast(tt('status', { p0: label }), () => {
                   setAuftraege(prev =>
                     prev.map(a =>
                       a.record_id === id
@@ -320,7 +387,7 @@ export default function DashboardOverview() {
         aside={
           <>
             <WorkList
-              title="Heute fällig & überfällig"
+              title={tt('heute_faellig_ueberfaellig')}
               items={[
                 ...heuteFaelligeAuftraege,
                 ...enrichedAuftraege.filter(a => {
@@ -333,7 +400,7 @@ export default function DashboardOverview() {
                 .slice(0, 8)
                 .map(a => ({
                   id: a.record_id,
-                  title: a.fields.auftragsnummer ?? 'Ohne Nummer',
+                  title: a.fields.auftragsnummer ?? tt('ohne_nummer'),
                   secondLine: (
                     <>
                       <span className={
@@ -341,27 +408,27 @@ export default function DashboardOverview() {
                           ? 'font-medium text-destructive'
                           : 'font-medium text-warning'
                       }>
-                        {a.fields.fertigstellungsdatum && a.fields.fertigstellungsdatum < today ? 'Überfällig' : 'Heute fällig'}
+                        {(a.fields.fertigstellungsdatum && a.fields.fertigstellungsdatum < today ? tt('ueberfaellig') : tt('heute_faellig_2'))}
                       </span>
                       <span className="text-muted-foreground"> · {a.kundeName || '—'}</span>
                     </>
                   ),
                   action: {
-                    label: '→ Weiterschalten',
+                    label: tt('weiterschalten'),
                     onClick: () => advanceStatus(a),
                   },
                 }))}
               onItemClick={id => overlay.replace({ type: 'auftrag', id })}
               empty={{
-                text: 'Keine Aufträge fällig — alles im Zeitplan.',
-                action: { label: 'Neuer Auftrag', onClick: () => { setAuftragDefaults(undefined); setEditingAuftrag(undefined); setAuftragDialogOpen(true); } },
+                text: tt('keine_auftraege_faellig_alles_im'),
+                action: { label: tt('neuer_auftrag'), onClick: () => { setAuftragDefaults(undefined); setEditingAuftrag(undefined); setAuftragDialogOpen(true); } },
               }}
             />
             <WorkList
-              title="Offene Rechnungen"
+              title={tt('offene_rechnungen')}
               items={offeneRechnungen.slice(0, 6).map(r => ({
                 id: r.record_id,
-                title: r.fields.rechnungsnummer ?? 'Ohne Nummer',
+                title: r.fields.rechnungsnummer ?? tt('ohne_nummer'),
                 secondLine: (
                   <>
                     <span className={
@@ -375,14 +442,14 @@ export default function DashboardOverview() {
                   </>
                 ),
                 action: {
-                  label: <span className="flex items-center gap-1"><IconCircleCheck size={14} className="shrink-0" />Bezahlt</span>,
+                  label: <span className="flex items-center gap-1"><IconCircleCheck size={14} className="shrink-0" />{tt('bezahlt')}</span>,
                   onClick: () => markRechnungBezahlt(r),
                 },
               }))}
               onItemClick={id => overlay.replace({ type: 'rechnung', id })}
               empty={{
-                text: 'Alle Rechnungen bezahlt — super!',
-                action: { label: 'Neue Rechnung', onClick: () => { setRechnungDefaults(undefined); setEditingRechnung(undefined); setRechnungDialogOpen(true); } },
+                text: tt('alle_rechnungen_bezahlt_super'),
+                action: { label: tt('neue_rechnung'), onClick: () => { setRechnungDefaults(undefined); setEditingRechnung(undefined); setRechnungDialogOpen(true); } },
               }}
             />
           </>
@@ -474,7 +541,7 @@ export default function DashboardOverview() {
             return (
               <>
                 <RecordHeader
-                  title={rec.fields.auftragsnummer ?? 'Auftrag'}
+                  title={rec.fields.auftragsnummer ?? tt('auftrag_2')}
                   subtitle={`${(enriched as EnrichedAuftraege).kundeName ?? ''} · ${(enriched as EnrichedAuftraege).fahrzeugName ?? ''}`}
                   badges={<span className="text-xs font-medium px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">{rec.fields.status?.label ?? '—'}</span>}
                 />
@@ -502,7 +569,7 @@ export default function DashboardOverview() {
             return (
               <>
                 <RecordHeader
-                  title={`${rec.fields.vorname ?? ''} ${rec.fields.nachname ?? ''}`.trim() || 'Kunde'}
+                  title={`${rec.fields.vorname ?? ''} ${rec.fields.nachname ?? ''}`.trim() || tt('kunde')}
                   subtitle={rec.fields.telefon ?? rec.fields.email}
                 />
                 <KundenDetails
@@ -532,7 +599,7 @@ export default function DashboardOverview() {
             return (
               <>
                 <RecordHeader
-                  title={rec.fields.kennzeichen ?? 'Fahrzeug'}
+                  title={rec.fields.kennzeichen ?? tt('fahrzeug')}
                   subtitle={`${rec.fields.marke ?? ''} ${rec.fields.modell ?? ''}`.trim() || (enriched as typeof enrichedFahrzeuge[0]).kundeName}
                 />
                 <FahrzeugeDetails
@@ -556,7 +623,7 @@ export default function DashboardOverview() {
             return (
               <>
                 <RecordHeader
-                  title={`${rec.fields.vorname ?? ''} ${rec.fields.nachname ?? ''}`.trim() || 'Mitarbeiter'}
+                  title={`${rec.fields.vorname ?? ''} ${rec.fields.nachname ?? ''}`.trim() || tt('mitarbeiter')}
                   subtitle={rec.fields.position?.label}
                 />
                 <MitarbeiterDetails
@@ -578,7 +645,7 @@ export default function DashboardOverview() {
             return (
               <>
                 <RecordHeader
-                  title={rec.fields.rechnungsnummer ?? 'Rechnung'}
+                  title={rec.fields.rechnungsnummer ?? tt('rechnung')}
                   subtitle={formatCurrency(rec.fields.betrag_brutto ?? rec.fields.betrag_netto)}
                   badges={<span className="text-xs font-medium px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">{rec.fields.zahlungsstatus?.label ?? '—'}</span>}
                 />
@@ -609,7 +676,7 @@ export default function DashboardOverview() {
             if (!rec) return null;
             const s = lookupKey(rec.fields.zahlungsstatus);
             if (s === 'bezahlt' || s === 'storniert') return null;
-            return { label: 'Als bezahlt markieren', onClick: () => markRechnungBezahlt(rec) };
+            return { label: tt('als_bezahlt_markieren'), onClick: () => markRechnungBezahlt(rec) };
           }
           return null;
         }}
